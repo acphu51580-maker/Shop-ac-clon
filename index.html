@@ -233,7 +233,6 @@ onValue(ref(db,'settings/checkin'), s => {
 });
 onValue(ref(db,'settings/wheel'), s => {
   const val = s.val();
-  // Mặc định nếu chưa có cấu hình thì tạo 7 ô
   if(val && Array.isArray(val.prizes) && val.prizes.length > 0) {
     wheelPrizes = val.prizes;
   } else {
@@ -247,7 +246,6 @@ onValue(ref(db,'settings/wheel'), s => {
       {label:'50.000đ', value:50000}
     ];
   }
-  
   wheelSequence = (val && Array.isArray(val.sequence)) ? val.sequence : [];
   wheelMode = (val && val.mode) ? val.mode : 'random';
   spinCost = (val && typeof val.spinCost === 'number') ? val.spinCost : 5000;
@@ -260,7 +258,11 @@ onValue(ref(db,'users'), s => {
   allUsersCache = s.val() || {};
   if (currentUser && document.getElementById('userModal').classList.contains('show')) {
     const fresh = allUsersCache[currentUser.key];
-    if (fresh) { userDataCache = fresh; currentUser = { key: currentUser.key, ...fresh }; renderPanel(); }
+    if (fresh) { 
+      userDataCache = fresh; 
+      currentUser = { key: currentUser.key, ...fresh }; 
+      renderPanel(); // Tự động load lại bảng của User khi có thay đổi
+    }
   }
   if (currentAdminTab === 'users' && document.getElementById('adminModal').classList.contains('show')) renderAdminPanel();
 });
@@ -441,7 +443,6 @@ function renderWheel(){
   const anglePer = 360 / n;
   const colors = ['#ef4444','#00c853','#ffd700','#3b82f6','#a855f7','#f97316','#06b6d4','#ec4899','#8b5cf6','#10b981'];
   
-  // Góc bắt đầu từ -90deg (12h)
   let bg = 'conic-gradient(from -90deg, ';
   wheelPrizes.forEach((p,i)=>{
     const start = i*anglePer, end = (i+1)*anglePer;
@@ -491,11 +492,7 @@ window.spinWheel = async () => {
   if(idx === -1) idx = 0;
   const anglePer = 360 / n;
   
-  // Công thức chuẩn: 
-  // Tâm ô thứ i nằm ở góc: i * anglePer + anglePer/2
-  // Để đưa tâm đó về đỉnh (0 độ / 12h), ta xoay một góc: 360 - (i * anglePer + anglePer/2)
-  // Cộng thêm 360*5 vòng để quay cho đẹp
-  const targetAngle = 360 * 5 + (360 - (idx * anglePer + anglePer / 2));
+  const targetAngle = 360 * 5 + (360 - (idx * anglePer) - (anglePer / 2));
   
   const wheel = document.getElementById('wheel');
   wheel.style.transform = `rotate(${targetAngle}deg)`;
@@ -601,11 +598,6 @@ function renderPanel(){
   }
 }
 
-window.setAmount = (a) => {
-  const el = document.getElementById('depositAmount');
-  if(el) el.value = a;
-};
-
 window.createDepositCode = async (amt) => {
   if(!amt || amt !== MAX_DEPOSIT) return window.notif('Chỉ hỗ trợ nạp 20.000đ',true);
   
@@ -682,7 +674,6 @@ async function renderAdminPanel(){
     c.innerHTML = `
       <p style="color:#ffd700;font-weight:700;margin-bottom:10px">🎡 Cấu hình vòng quay</p>
       
-      <!-- CẤU HÌNH ĐIỂM DANH -->
       <div class="deposit-box" style="border-color:#00c853;margin-bottom:14px">
         <p style="font-size:13px;color:#00c853;font-weight:700;margin-bottom:8px">📅 Cấu hình Điểm Danh</p>
         <div style="display:flex;gap:8px;margin-bottom:8px">
@@ -1068,21 +1059,26 @@ window.rejectDeposit = async (id,reason) => {
 window.approveWithdraw = async (id) => {
   const snap = await get(ref(db,'withdrawals/'+id));
   const d = snap.val(); if(!d) return;
+  
+  // 1. Đánh dấu ở bảng tổng
   await update(ref(db,'withdrawals/'+id),{status:'approved',approvedAt:Date.now()});
+  
+  // 2. Đánh dấu trong lịch sử của User (Duyệt 100%)
   if(d.uid){
     const uSnap = await get(ref(db,'users/'+d.uid));
     const u = uSnap.val();
     if(u && u.withdrawals){
       for(let i=0;i<u.withdrawals.length;i++){
-        if(u.withdrawals[i].time===d.time){
-          u.withdrawals[i].status='approved';
+        if(u.withdrawals[i].time === d.time){
+          u.withdrawals[i].status = 'approved';
           break;
         }
       }
       await update(ref(db,'users/'+d.uid),{withdrawals:u.withdrawals});
     }
   }
-  window.notif('✅ Đã duyệt!');
+  
+  window.notif('✅ Đã duyệt lệnh rút!');
   renderAdminPanel();
 };
 
@@ -1095,7 +1091,11 @@ window.rejectWithdrawUI = (id) => {
 window.rejectWithdraw = async (id,reason) => {
   const snap = await get(ref(db,'withdrawals/'+id));
   const d = snap.val(); if(!d) return;
+  
+  // 1. Đánh dấu ở bảng tổng
   await update(ref(db,'withdrawals/'+id),{status:'rejected',reason,rejectedAt:Date.now()});
+  
+  // 2. Đánh dấu trong lịch sử của User + Hoàn tiền
   if(d.uid){
     const uSnap = await get(ref(db,'users/'+d.uid));
     const u = uSnap.val();
@@ -1103,7 +1103,7 @@ window.rejectWithdraw = async (id,reason) => {
       await update(ref(db,'users/'+d.uid),{points:(u.points||0)+d.amount});
       if(u.withdrawals){
         for(let i=0;i<u.withdrawals.length;i++){
-          if(u.withdrawals[i].time===d.time){
+          if(u.withdrawals[i].time === d.time){
             u.withdrawals[i].status='rejected';
             u.withdrawals[i].reason=reason;
             break;
@@ -1113,6 +1113,7 @@ window.rejectWithdraw = async (id,reason) => {
       }
     }
   }
+  
   window.notif('Đã từ chối + hoàn tiền!');
   renderAdminPanel();
 };
