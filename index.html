@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vòng Quay May Mắn - Kiếm Điểm</title>
+<title>Vòng Quay May Mắn - Kiếm Tiền</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 body{background:#0a0e17;color:#e8eaed;min-height:100vh;line-height:1.5}
@@ -34,6 +34,7 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 .modal{background:#131826;border-radius:18px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid #1f2937}
 .modal h2{margin-bottom:16px;color:#00c853;font-size:20px;font-weight:800}
 .modal input,.modal textarea,.modal select{width:100%;padding:12px 14px;background:#0a0e17;border:1.5px solid #1f2937;border-radius:10px;color:#fff;margin-bottom:10px;font-size:14px}
+.modal select option{background:#131826;color:#fff}
 .modal textarea{min-height:80px;resize:vertical}
 .link-small{text-align:center;margin-top:14px;font-size:13px}
 .link-small a{color:#ffd700;cursor:pointer;text-decoration:none;font-weight:600}
@@ -93,12 +94,12 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 </header>
 <main>
   <div class="balance-big">
-    <div class="label">💎 Điểm của bạn</div>
+    <div class="label">💎 Số dư của bạn</div>
     <div class="num" id="userPoints">0đ</div>
   </div>
   <div class="spin-cost-box">
     <div class="label">🎫 Giá mỗi lượt quay</div>
-    <div class="val" id="spinCostDisplay">5đ</div>
+    <div class="val" id="spinCostDisplay">5.000đ</div>
   </div>
   <div class="card">
     <h2 style="color:#ffd700;margin-bottom:16px;text-align:center">🎡 Vòng Quay May Mắn</h2>
@@ -107,11 +108,11 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
       <div class="wheel" id="wheel"></div>
       <div class="wheel-center">🎁</div>
     </div>
-    <button class="spin-btn" id="spinBtn" onclick="spinWheel()">🎰 QUAY NGAY (5đ)</button>
+    <button class="spin-btn" id="spinBtn" onclick="spinWheel()">🎰 QUAY NGAY (5.000đ)</button>
   </div>
   <div class="checkin-card">
     <h3>📅 Điểm Danh Hàng Ngày</h3>
-    <p id="checkinStatus">Nhận +2 điểm mỗi ngày (tối đa 30đ)</p>
+    <p id="checkinStatus">Nhận +2.000đ mỗi ngày (tối đa 30.000đ)</p>
     <button id="checkinBtn" onclick="doCheckin()">📅 ĐIỂM DANH</button>
   </div>
 </main>
@@ -138,11 +139,13 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 <!-- User Panel -->
 <div class="modal-bg" id="userModal"><div class="modal">
 <h2>👤 Tài khoản</h2>
-<div class="balance"><div class="label">Điểm hiện tại</div><div class="num" id="userBalance">0đ</div></div>
+<div class="balance"><div class="label">Số dư hiện tại</div><div class="num" id="userBalance">0đ</div></div>
 <div class="panel-tabs-v">
-<button onclick="showTab('wallet')" id="tabWallet" class="active">💰 Nạp tiền & Ví</button>
+<button onclick="showTab('wallet')" id="tabWallet" class="active">💰 Nạp tiền</button>
+<button onclick="showTab('withdraw')" id="tabWithdraw">💸 Rút tiền</button>
 <button onclick="showTab('history')" id="tabHistory">📜 Lịch sử quay</button>
 <button onclick="showTab('deposits')" id="tabDeposits">💳 Lịch sử nạp</button>
+<button onclick="showTab('withdrawals')" id="tabWithdrawals">🏦 Lịch sử rút</button>
 </div>
 <div id="panelContent"></div>
 <button class="btn btn-secondary" onclick="logout()">Đăng xuất</button>
@@ -156,7 +159,7 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 <button onclick="showAdminTab('wheel')" id="atabWheel" class="active">🎡 Cấu hình vòng quay</button>
 <button onclick="showAdminTab('users')" id="atabUsers">👥 Danh sách user</button>
 <button onclick="showAdminTab('deposits')" id="atabDeposits">💳 Duyệt nạp tiền</button>
-<button onclick="showAdminTab('adminDeposit')" id="atabAdminDeposit">💰 Nạp tiền admin</button>
+<button onclick="showAdminTab('withdrawals')" id="atabWithdrawals">🏦 Duyệt rút tiền</button>
 <button onclick="showAdminTab('history')" id="atabHistory">📜 Lịch sử quay</button>
 <button onclick="showAdminTab('settings')" id="atabSettings">⚙️ Cài đặt</button>
 </div>
@@ -184,15 +187,28 @@ const firebaseConfig = {
 const IMGBB_KEY = "11fa26a3d2a300961577fa631bfc603c";
 const ADMIN_USER = "phuc", ADMIN_PASS = "phc51580", ADMIN_PHONE = "0865561731";
 const ZALO_LINK = "https://zalo.me/" + ADMIN_PHONE;
-const DAILY_BONUS = 2;
-const MAX_DAILY_TOTAL = 30;
+const MIN_WITHDRAW = 100000; // Tối thiểu 100.000đ
+const MAX_DEPOSIT = 20000; // Tối đa nạp 20.000đ
+
+// Danh sách ngân hàng VN
+const VN_BANKS = [
+  "MBBank", "Vietcombank", "VietinBank", "BIDV", "Agribank", "Techcombank", 
+  "VPBank", "ACB", "Sacombank", "TPBank", "VIB", "SHB", "HDBank", 
+  "MSB", "OCB", "SeABank", "LienVietPostBank", "Eximbank", "KienLongBank", 
+  "NamABank", "BacABank", "PG Bank", "PVcomBank", "SaigonBank", "VietBank", 
+  "ABBank", "BaoVietBank", "OceanBank", "GPBank", "IndovinaBank", "CIMB", 
+  "UOB", "Shinhan Bank", "Woori Bank", "Standard Chartered", "HSBC", 
+  "Public Bank", "Hong Leong Bank", "IBK", "CBBank", "Kookmin Bank", 
+  "VRB", "Co-opBank"
+];
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
 let currentUser = null, isRegisterMode = false, currentTab = 'wallet', currentAdminTab = 'wheel';
-let userDataCache = {}, bankInfo = { bank:'MBBank', stk:ADMIN_PHONE, owner:'PHUC', prefix:'nap-phuc-', qr:'' }, shopLogo = '';
-let allUsersCache = {}, wheelPrizes = [], wheelSequence = [], wheelMode = 'random', spinCost = 5, isSpinning = false;
+let userDataCache = {}, bankInfo = { bank:'MBBank', stk:ADMIN_PHONE, owner:'PHUC', prefix:'nap-', qr:'' }, shopLogo = '';
+let allUsersCache = {}, wheelPrizes = [], wheelSequence = [], wheelMode = 'random', spinCost = 5000, isSpinning = false;
+let dailyBonus = 2000, maxDailyTotal = 30000; // Cấu hình điểm danh
 
 function saveSession(n){localStorage.setItem('shop_user',n)}
 function getSession(){return localStorage.getItem('shop_user')}
@@ -210,17 +226,25 @@ window.closeModal = (id) => document.getElementById(id).classList.remove('show')
 
 onValue(ref(db,'settings/bank'), s => { if(s.val()) bankInfo = {...bankInfo, ...s.val()}; });
 onValue(ref(db,'settings/logo'), s => { shopLogo = s.val()||''; renderLogo(); });
+onValue(ref(db,'settings/checkin'), s => {
+  const val = s.val();
+  if(val){
+    if(typeof val.bonus === 'number') dailyBonus = val.bonus;
+    if(typeof val.max === 'number') maxDailyTotal = val.max;
+    updateCheckinUI();
+  }
+});
 onValue(ref(db,'settings/wheel'), s => {
   const val = s.val();
   if(val && Array.isArray(val.prizes) && val.prizes.length>0) wheelPrizes = val.prizes;
   else wheelPrizes = [
-    {label:'1đ', value:1}, {label:'5đ', value:5}, {label:'10đ', value:10},
-    {label:'20đ', value:20}, {label:'2đ', value:2}, {label:'50đ', value:50},
-    {label:'1đ', value:1}, {label:'10đ', value:10}
+    {label:'1.000đ', value:1000}, {label:'5.000đ', value:5000}, {label:'10.000đ', value:10000},
+    {label:'20.000đ', value:20000}, {label:'2.000đ', value:2000}, {label:'50.000đ', value:50000},
+    {label:'1.000đ', value:1000}, {label:'10.000đ', value:10000}
   ];
   wheelSequence = (val && Array.isArray(val.sequence)) ? val.sequence : [];
   wheelMode = (val && val.mode) ? val.mode : 'random';
-  spinCost = (val && typeof val.spinCost === 'number') ? val.spinCost : 5;
+  spinCost = (val && typeof val.spinCost === 'number') ? val.spinCost : 5000;
   renderWheel();
   updateSpinCostUI();
   updateSpinButtonUI();
@@ -243,7 +267,7 @@ function renderLogo(){
 
 function updateSpinCostUI(){
   const el = document.getElementById('spinCostDisplay');
-  if(el) el.textContent = spinCost.toLocaleString()+'đ';
+  if(el) el.textContent = spinCost.toLocaleString('vi-VN')+'đ';
 }
 
 window.toggleAuth = () => { isRegisterMode = !isRegisterMode; updateAuthUI(); };
@@ -265,7 +289,7 @@ window.doAuth = async () => {
   const existing = snap.val();
   if(isRegisterMode){
     if(existing) return window.notif('Tên đã tồn tại!',true);
-    await set(ref(db,'users/'+key),{name,pass,points:0,totalWon:0,totalSpins:0,history:[],deposits:[],lastCheckin:0,checkinTotalToday:0,checkinDate:'',createdAt:Date.now()});
+    await set(ref(db,'users/'+key),{name,pass,points:0,totalWon:0,totalSpins:0,history:[],deposits:[],withdrawals:[],lastCheckin:0,checkinTotalToday:0,checkinDate:'',createdAt:Date.now()});
     window.notif('Đăng ký thành công!');
   } else {
     if(!existing) return window.notif('Tên không tồn tại!',true);
@@ -289,7 +313,7 @@ window.doAdminLogin = async () => {
   const u = document.getElementById('adminUser').value.trim();
   const p = document.getElementById('adminPass').value;
   if(u!==ADMIN_USER||p!==ADMIN_PASS) return window.notif('Sai tên hoặc MK admin!',true);
-  await set(ref(db,'users/_admin_'),{name:'ADMIN',pass:ADMIN_PASS,points:0,totalWon:0,totalSpins:0,history:[],deposits:[],lastCheckin:0,isAdmin:true,createdAt:Date.now()});
+  await set(ref(db,'users/_admin_'),{name:'ADMIN',pass:ADMIN_PASS,points:0,totalWon:0,totalSpins:0,history:[],deposits:[],withdrawals:[],lastCheckin:0,isAdmin:true,createdAt:Date.now()});
   saveSession('_admin_');
   await loadCurrentUser();
   closeModal('adminLoginModal');
@@ -338,7 +362,7 @@ function renderUserArea(){
 
 function updateBalanceUI(){
   const el = document.getElementById('userPoints');
-  if(el) el.textContent = (userDataCache.points||0).toLocaleString()+'đ';
+  if(el) el.textContent = (userDataCache.points||0).toLocaleString('vi-VN')+'đ';
 }
 
 function updateCheckinUI(){
@@ -348,25 +372,25 @@ function updateCheckinUI(){
   const today = new Date().toDateString();
   const lastDate = userDataCache.checkinDate || '';
   const totalToday = userDataCache.checkinTotalToday || 0;
-  if(lastDate === today && totalToday >= MAX_DAILY_TOTAL){
+  if(lastDate === today && totalToday >= maxDailyTotal){
     btn.disabled = true;
     btn.textContent = '✅ Đã đạt giới hạn hôm nay';
-    status.textContent = `Hôm nay đã nhận ${totalToday}đ / ${MAX_DAILY_TOTAL}đ`;
+    status.textContent = `Hôm nay đã nhận ${totalToday.toLocaleString('vi-VN')}đ / ${maxDailyTotal.toLocaleString('vi-VN')}đ`;
   } else if(lastDate === today && totalToday > 0){
     btn.disabled = false;
-    btn.textContent = `📅 ĐIỂM DANH (+${Math.min(DAILY_BONUS, MAX_DAILY_TOTAL-totalToday)}đ)`;
-    status.textContent = `Hôm nay đã nhận ${totalToday}đ / ${MAX_DAILY_TOTAL}đ`;
+    btn.textContent = `📅 ĐIỂM DANH (+${Math.min(dailyBonus, maxDailyTotal-totalToday).toLocaleString('vi-VN')}đ)`;
+    status.textContent = `Hôm nay đã nhận ${totalToday.toLocaleString('vi-VN')}đ / ${maxDailyTotal.toLocaleString('vi-VN')}đ`;
   } else {
     btn.disabled = false;
-    btn.textContent = `📅 ĐIỂM DANH (+${DAILY_BONUS}đ)`;
-    status.textContent = `Nhận +${DAILY_BONUS}đ mỗi ngày (tối đa ${MAX_DAILY_TOTAL}đ/ngày)`;
+    btn.textContent = `📅 ĐIỂM DANH (+${dailyBonus.toLocaleString('vi-VN')}đ)`;
+    status.textContent = `Nhận +${dailyBonus.toLocaleString('vi-VN')}đ mỗi ngày (tối đa ${maxDailyTotal.toLocaleString('vi-VN')}đ/ngày)`;
   }
 }
 
 function updateSpinButtonUI(){
   const btn = document.getElementById('spinBtn');
   if(!btn) return;
-  if(!currentUser){ btn.disabled = false; btn.textContent = `🎰 QUAY NGAY (${spinCost}đ)`; return; }
+  if(!currentUser){ btn.disabled = false; btn.textContent = `🎰 QUAY NGAY (${spinCost.toLocaleString('vi-VN')}đ)`; return; }
   if(wheelMode === 'sequence'){
     const totalSpins = userDataCache.totalSpins || 0;
     if(wheelSequence.length === 0 || totalSpins >= wheelSequence.length){
@@ -376,7 +400,7 @@ function updateSpinButtonUI(){
     }
   }
   btn.disabled = false;
-  btn.textContent = `🎰 QUAY NGAY (${spinCost}đ)`;
+  btn.textContent = `🎰 QUAY NGAY (${spinCost.toLocaleString('vi-VN')}đ)`;
 }
 
 window.doCheckin = async () => {
@@ -384,10 +408,10 @@ window.doCheckin = async () => {
   const today = new Date().toDateString();
   const lastDate = userDataCache.checkinDate || '';
   const totalToday = userDataCache.checkinTotalToday || 0;
-  if(lastDate === today && totalToday >= MAX_DAILY_TOTAL){
-    return window.notif('Hôm nay đã đạt giới hạn '+MAX_DAILY_TOTAL+'đ!',true);
+  if(lastDate === today && totalToday >= maxDailyTotal){
+    return window.notif('Hôm nay đã đạt giới hạn '+maxDailyTotal.toLocaleString('vi-VN')+'đ!',true);
   }
-  const bonus = Math.min(DAILY_BONUS, MAX_DAILY_TOTAL - totalToday);
+  const bonus = Math.min(dailyBonus, maxDailyTotal - totalToday);
   const newTotal = totalToday + bonus;
   const newPoints = (userDataCache.points||0) + bonus;
   await update(ref(db,'users/'+currentUser.key),{
@@ -401,7 +425,7 @@ window.doCheckin = async () => {
   userDataCache.checkinTotalToday = newTotal;
   updateBalanceUI();
   updateCheckinUI();
-  window.notif(`✅ +${bonus}đ! Tổng hôm nay: ${newTotal}/${MAX_DAILY_TOTAL}đ`);
+  window.notif(`✅ +${bonus.toLocaleString('vi-VN')}đ! Tổng hôm nay: ${newTotal.toLocaleString('vi-VN')}/${maxDailyTotal.toLocaleString('vi-VN')}đ`);
 };
 
 function renderWheel(){
@@ -428,7 +452,7 @@ function renderWheel(){
 window.spinWheel = async () => {
   if(!currentUser) return window.notif('Đăng nhập trước!',true);
   if(isSpinning) return;
-  if((userDataCache.points||0) < spinCost) return window.notif('Không đủ '+spinCost+'đ để quay!',true);
+  if((userDataCache.points||0) < spinCost) return window.notif('Không đủ '+spinCost.toLocaleString('vi-VN')+'đ để quay!',true);
   
   let prize;
   if(wheelMode === 'sequence'){
@@ -507,39 +531,63 @@ window.openUserPanel = async () => {
 
 window.showTab = (t) => {
   currentTab = t;
-  ['Wallet','History','Deposits'].forEach(x=>document.getElementById('tab'+x).classList.toggle('active', x.toLowerCase()===t));
+  ['Wallet','Withdraw','History','Deposits','Withdrawals'].forEach(x=>{
+    const el = document.getElementById('tab'+x);
+    if(el) el.classList.toggle('active', x.toLowerCase()===t);
+  });
   renderPanel();
 };
 
 function renderPanel(){
   const c = document.getElementById('panelContent');
   const u = userDataCache;
-  document.getElementById('userBalance').textContent = (u.points||0).toLocaleString()+'đ';
+  document.getElementById('userBalance').textContent = (u.points||0).toLocaleString('vi-VN')+'đ';
+  
   if(currentTab==='wallet'){
     c.innerHTML = `
     <div class="deposit-box">
-      <h4 style="color:#ffd700;margin-bottom:12px;font-size:15px">💳 Nạp tiền</h4>
+      <h4 style="color:#ffd700;margin-bottom:12px;font-size:15px">💳 Nạp tiền (Tối đa 20.000đ)</h4>
       <div class="amount-grid">
         <button onclick="setAmount(10000)">10.000đ</button>
         <button onclick="setAmount(20000)">20.000đ</button>
-        <button onclick="setAmount(50000)">50.000đ</button>
-        <button onclick="setAmount(100000)">100.000đ</button>
-        <button onclick="setAmount(200000)">200.000đ</button>
-        <button onclick="setAmount(500000)">500.000đ</button>
       </div>
-      <input type="number" id="depositAmount" placeholder="Hoặc nhập số tiền" min="2000">
+      <input type="number" id="depositAmount" placeholder="Hoặc nhập số tiền (tối đa 20.000đ)" min="2000" max="20000">
       <button class="btn" onclick="createDepositCode()">📝 Tạo mã nạp</button>
+    </div>`;
+  } else if(currentTab==='withdraw'){
+    c.innerHTML = `
+    <div class="deposit-box">
+      <h4 style="color:#ffd700;margin-bottom:12px;font-size:15px">💸 Rút tiền về tài khoản</h4>
+      <p style="font-size:12px;color:#9ca3af;margin-bottom:10px">Tối thiểu: ${MIN_WITHDRAW.toLocaleString('vi-VN')}đ</p>
+      <input type="number" id="withdrawAmount" placeholder="Số tiền muốn rút (VNĐ)" min="${MIN_WITHDRAW}">
+      
+      <label style="font-size:13px;color:#9ca3af;display:block;margin-bottom:5px">Chọn ngân hàng:</label>
+      <select id="withdrawBank" style="width:100%;padding:12px 14px;background:#0a0e17;border:1.5px solid #1f2937;border-radius:10px;color:#fff;margin-bottom:10px;font-size:14px">
+        ${VN_BANKS.map(b => `<option value="${b}">${b}</option>`).join('')}
+      </select>
+
+      <input id="withdrawSTK" placeholder="Số tài khoản ngân hàng">
+      <input id="withdrawOwner" placeholder="Tên chủ tài khoản (không dấu)">
+      <button class="btn" onclick="createWithdraw()">📝 Gửi yêu cầu rút</button>
     </div>`;
   } else if(currentTab==='history'){
     const h = u.history||[];
-    c.innerHTML = h.length===0 ? '<div class="empty">📜 Chưa có lượt quay</div>' : h.slice().reverse().map(x=>`<div class="item-box"><h4>🎁 ${x.prize}</h4><p>+${x.value}đ</p><p style="font-size:11px;color:#6b7280">${new Date(x.time).toLocaleString('vi-VN')}</p></div>`).join('');
-  } else {
+    c.innerHTML = h.length===0 ? '<div class="empty">📜 Chưa có lượt quay</div>' : h.slice().reverse().map(x=>`<div class="item-box"><h4>🎁 ${x.prize}</h4><p>+${x.value.toLocaleString('vi-VN')}đ</p><p style="font-size:11px;color:#6b7280">${new Date(x.time).toLocaleString('vi-VN')}</p></div>`).join('');
+  } else if(currentTab==='deposits'){
     const d = u.deposits||[];
     c.innerHTML = d.length===0 ? '<div class="empty">💳 Chưa có lần nạp</div>' : d.slice().reverse().map(x=>{
       let cls='pending', st='⏳ Chờ duyệt';
       if(x.status==='approved'){cls='';st='✅ Đã duyệt'}
       if(x.status==='rejected'){cls='rejected';st='❌ Đã hủy'}
-      return `<div class="item-box ${cls}"><h4>${x.amount.toLocaleString()}đ</h4><p>${st}</p>${x.reason?`<p style="color:#ef4444;font-size:12px">Lý do: ${x.reason}</p>`:''}<p style="font-size:11px;color:#6b7280">${new Date(x.time).toLocaleString('vi-VN')}</p></div>`;
+      return `<div class="item-box ${cls}"><h4>${x.amount.toLocaleString('vi-VN')}đ</h4><p>${st}</p>${x.reason?`<p style="color:#ef4444;font-size:12px">Lý do: ${x.reason}</p>`:''}<p style="font-size:11px;color:#6b7280">${new Date(x.time).toLocaleString('vi-VN')}</p></div>`;
+    }).join('');
+  } else if(currentTab==='withdrawals'){
+    const w = u.withdrawals||[];
+    c.innerHTML = w.length===0 ? '<div class="empty">🏦 Chưa có lần rút</div>' : w.slice().reverse().map(x=>{
+      let cls='pending', st='⏳ Chờ duyệt';
+      if(x.status==='approved'){cls='';st='✅ Đã duyệt'}
+      if(x.status==='rejected'){cls='rejected';st='❌ Đã hủy'}
+      return `<div class="item-box ${cls}"><h4>${x.amount.toLocaleString('vi-VN')}đ</h4><p>${st}</p><p style="font-size:11px;color:#6b7280">${x.bank} - ${x.stk}</p>${x.reason?`<p style="color:#ef4444;font-size:12px">Lý do: ${x.reason}</p>`:''}<p style="font-size:11px;color:#6b7280">${new Date(x.time).toLocaleString('vi-VN')}</p></div>`;
     }).join('');
   }
 }
@@ -548,7 +596,9 @@ window.setAmount = (a) => document.getElementById('depositAmount').value = a;
 
 window.createDepositCode = async () => {
   const amt = parseInt(document.getElementById('depositAmount').value);
-  if(!amt||amt<2000) return window.notif('Tối thiểu 2.000đ',true);
+  if(!amt || amt < 2000) return window.notif('Tối thiểu 2.000đ',true);
+  if(amt > MAX_DEPOSIT) return window.notif('Mỗi lần chỉ được nạp tối đa '+MAX_DEPOSIT.toLocaleString('vi-VN')+'đ thôi!',true); 
+  
   const code = bankInfo.prefix + currentUser.key.slice(0,5).toUpperCase() + '-' + amt;
   await push(ref(db,'deposits'),{uid:currentUser.key,name:userDataCache.name,amount:amt,code,status:'pending',time:Date.now()});
   const deps = userDataCache.deposits||[];
@@ -559,7 +609,7 @@ window.createDepositCode = async () => {
     <h2>💳 Thông tin CK</h2>
     <div class="deposit-box">
       <p style="font-size:13px;color:#9ca3af">Số tiền:</p>
-      <div style="font-size:26px;color:#ffd700;font-weight:800;margin-bottom:12px">${amt.toLocaleString()}đ</div>
+      <div style="font-size:26px;color:#ffd700;font-weight:800;margin-bottom:12px">${amt.toLocaleString('vi-VN')}đ</div>
       ${bankInfo.qr?`<img class="qr-img" src="${bankInfo.qr}">`:''}
       <p style="font-size:13px;color:#9ca3af">Nội dung CK:</p>
       <div class="code">${code}</div>
@@ -573,6 +623,32 @@ window.createDepositCode = async () => {
   window.notif('Đã tạo mã nạp!');
 };
 
+window.createWithdraw = async () => {
+  const amt = parseInt(document.getElementById('withdrawAmount').value);
+  const stk = document.getElementById('withdrawSTK').value.trim();
+  const bank = document.getElementById('withdrawBank').value;
+  const owner = document.getElementById('withdrawOwner').value.trim();
+  if(!amt || amt < MIN_WITHDRAW) return window.notif('Tối thiểu '+MIN_WITHDRAW.toLocaleString('vi-VN')+'đ',true);
+  if(!stk||!bank||!owner) return window.notif('Nhập đủ thông tin NH',true);
+  if((userDataCache.points||0) < amt) return window.notif('Không đủ tiền!',true);
+  
+  const newPoints = userDataCache.points - amt;
+  await update(ref(db,'users/'+currentUser.key),{points:newPoints});
+  await push(ref(db,'withdrawals'),{
+    uid:currentUser.key, name:userDataCache.name,
+    amount:amt, stk, bank, owner,
+    status:'pending', time:Date.now()
+  });
+  const wd = userDataCache.withdrawals||[];
+  wd.push({amount:amt, stk, bank, owner, status:'pending', time:Date.now()});
+  await update(ref(db,'users/'+currentUser.key),{withdrawals:wd});
+  userDataCache.points = newPoints;
+  userDataCache.withdrawals = wd;
+  updateBalanceUI();
+  renderPanel();
+  window.notif('✅ Đã gửi yêu cầu rút tiền!');
+};
+
 window.openAdminPanel = () => {
   document.getElementById('adminModal').classList.add('show');
   showAdminTab('wheel');
@@ -580,7 +656,7 @@ window.openAdminPanel = () => {
 
 window.showAdminTab = (t) => {
   currentAdminTab = t;
-  const map = {wheel:'atabWheel',users:'atabUsers',deposits:'atabDeposits',adminDeposit:'atabAdminDeposit',history:'atabHistory',settings:'atabSettings'};
+  const map = {wheel:'atabWheel',users:'atabUsers',deposits:'atabDeposits',withdrawals:'atabWithdrawals',history:'atabHistory',settings:'atabSettings'};
   Object.keys(map).forEach(k=>{
     const el = document.getElementById(map[k]);
     if(el) el.classList.toggle('active', k===t);
@@ -596,13 +672,29 @@ async function renderAdminPanel(){
     c.innerHTML = `
       <p style="color:#ffd700;font-weight:700;margin-bottom:10px">🎡 Cấu hình vòng quay</p>
       
+      <!-- CẤU HÌNH ĐIỂM DANH -->
+      <div class="deposit-box" style="border-color:#00c853;margin-bottom:14px">
+        <p style="font-size:13px;color:#00c853;font-weight:700;margin-bottom:8px">📅 Cấu hình Điểm Danh</p>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <div style="flex:1">
+            <label style="font-size:11px;color:#9ca3af">Thưởng mỗi lần (VNĐ)</label>
+            <input id="checkinBonusInput" type="number" value="${dailyBonus}" min="1000" step="1000" style="margin-bottom:0">
+          </div>
+          <div style="flex:1">
+            <label style="font-size:11px;color:#9ca3af">Tối đa / ngày (VNĐ)</label>
+            <input id="checkinMaxInput" type="number" value="${maxDailyTotal}" min="1000" step="1000" style="margin-bottom:0">
+          </div>
+        </div>
+        <button class="btn" style="background:linear-gradient(135deg,#00c853,#00a844);margin-top:0" onclick="saveCheckinSettings()">💾 Lưu Điểm Danh</button>
+      </div>
+
       <div class="deposit-box" style="border-color:#ef4444;margin-bottom:14px">
-        <p style="font-size:13px;color:#ef4444;font-weight:700;margin-bottom:8px">🎫 Giá mỗi lượt quay (điểm)</p>
+        <p style="font-size:13px;color:#ef4444;font-weight:700;margin-bottom:8px">🎫 Giá mỗi lượt quay (VNĐ)</p>
         <div style="display:flex;gap:8px">
-          <input id="spinCostInput" type="number" value="${spinCost}" placeholder="VD: 5" min="1" style="flex:1;margin-bottom:0">
+          <input id="spinCostInput" type="number" value="${spinCost}" placeholder="VD: 5000" min="1000" step="1000" style="flex:1;margin-bottom:0">
           <button class="btn" style="flex:1;margin-top:0;background:linear-gradient(135deg,#ef4444,#dc2626)" onclick="saveSpinCost()">💾 Lưu giá</button>
         </div>
-        <p style="font-size:11px;color:#9ca3af;margin-top:8px">Hiện tại: <b style="color:#ffd700">${spinCost}đ/lượt</b></p>
+        <p style="font-size:11px;color:#9ca3af;margin-top:8px">Hiện tại: <b style="color:#ffd700">${spinCost.toLocaleString('vi-VN')}đ/lượt</b></p>
       </div>
       
       <div class="deposit-box" style="margin-bottom:14px">
@@ -620,7 +712,7 @@ async function renderAdminPanel(){
       <div id="prizeList">
         ${wheelPrizes.map((p,i)=>`
           <div class="prize-item">
-            <span style="flex:1">${i+1}. ${p.label} (${p.value}đ)</span>
+            <span style="flex:1">${i+1}. ${p.label} (${p.value.toLocaleString('vi-VN')}đ)</span>
             <div style="display:flex;gap:4px">
               <button onclick="movePrizeUp(${i})" style="background:#3b82f6" ${i===0?'disabled':''}>⬆️</button>
               <button onclick="movePrizeDown(${i})" style="background:#3b82f6" ${i===wheelPrizes.length-1?'disabled':''}>⬇️</button>
@@ -631,19 +723,26 @@ async function renderAdminPanel(){
       </div>
       <div class="deposit-box" style="margin-top:10px">
         <p style="font-size:13px;color:#9ca3af;margin-bottom:8px">➕ Thêm giải vào vòng</p>
-        <input id="prizeLabel" placeholder="Tên hiển thị (VD: 10đ)">
-        <input id="prizeValue" type="number" placeholder="Giá trị điểm (VD: 10)">
+        <input id="prizeLabel" placeholder="Tên hiển thị (VD: 10.000đ)">
+        <input id="prizeValue" type="number" placeholder="Giá trị tiền (VD: 10000)" step="1000">
         <button class="btn" onclick="addPrize()">➕ Thêm</button>
       </div>
       
       ${wheelMode==='sequence' ? `
       <div class="deposit-box" style="margin-top:14px;border-color:#ffd700">
         <p style="color:#ffd700;font-weight:700;margin-bottom:8px">📋 Kịch bản quay (thứ tự cố định)</p>
-        <p style="font-size:11px;color:#9ca3af;margin-bottom:10px">Lượt 1 → giải 1, lượt 2 → giải 2... Hết → BẢO TRÌ (chờ admin gửi thêm)</p>
+        
+        <div style="background:#131826;padding:12px;border-radius:10px;border:1.5px dashed #3b82f6;margin-bottom:14px">
+          <p style="font-size:13px;color:#3b82f6;font-weight:700;margin-bottom:6px">⚡ Dán kịch bản nhanh</p>
+          <p style="font-size:11px;color:#9ca3af;margin-bottom:8px">Dán dãy số tiền (VD: 1000 - 2000 - 10000 - 0) rồi bấm Thêm</p>
+          <textarea id="bulkSeqInput" placeholder="1 - 2 - 10 - 0 - 5 - 20..." style="width:100%;padding:10px;background:#0a0e17;border:1px solid #1f2937;border-radius:8px;color:#fff;margin-bottom:8px;min-height:60px"></textarea>
+          <button class="btn" style="background:linear-gradient(135deg,#3b82f6,#2563eb);margin-top:0" onclick="parseBulkSequence()">⚡ Thêm tất cả</button>
+        </div>
+
         <div id="seqList">
           ${wheelSequence.length===0?'<div class="empty" style="padding:20px">Chưa có kịch bản</div>':wheelSequence.map((s,i)=>`
             <div class="prize-item" style="border-left-color:#3b82f6">
-              <span style="flex:1;color:#93c5fd">Lượt ${i+1}: ${s.label} (${s.value}đ)</span>
+              <span style="flex:1;color:#93c5fd">Lượt ${i+1}: ${s.label} (${s.value.toLocaleString('vi-VN')}đ)</span>
               <div style="display:flex;gap:4px">
                 <button onclick="moveSeqUp(${i})" style="background:#3b82f6" ${i===0?'disabled':''}>⬆️</button>
                 <button onclick="moveSeqDown(${i})" style="background:#3b82f6" ${i===wheelSequence.length-1?'disabled':''}>⬇️</button>
@@ -652,11 +751,12 @@ async function renderAdminPanel(){
             </div>
           `).join('')}
         </div>
-        <p style="font-size:13px;color:#9ca3af;margin:12px 0 8px">➕ Thêm lượt vào kịch bản</p>
+        
+        <p style="font-size:13px;color:#9ca3af;margin:12px 0 8px">➕ Thêm 1 lượt thủ công</p>
         <select id="seqPrizeSelect" style="width:100%;padding:12px;background:#0a0e17;border:1.5px solid #1f2937;border-radius:10px;color:#fff;margin-bottom:10px">
-          ${wheelPrizes.map((p,i)=>`<option value="${i}">${p.label} (${p.value}đ)</option>`).join('')}
+          ${wheelPrizes.map((p,i)=>`<option value="${i}">${p.label} (${p.value.toLocaleString('vi-VN')}đ)</option>`).join('')}
         </select>
-        <button class="btn" onclick="addSeq()">➕ Thêm lượt</button>
+        <button class="btn" onclick="addSeq()">➕ Thêm 1 lượt</button>
         <button class="btn btn-secondary" style="margin-top:8px" onclick="appendSeqBatch()">📤 Gửi thêm 5 lượt (chọn nhanh)</button>
       </div>
       ` : ''}
@@ -671,13 +771,13 @@ async function renderAdminPanel(){
       ${list.length===0?'<div class="empty">Chưa có user</div>':list.map(u=>`
         <div class="user-row" data-name="${(u.name||'').toLowerCase()}">
           <h4>${u.name||'No name'}</h4>
-          <p style="color:#ffd700">Điểm: ${(u.points||0).toLocaleString()}đ</p>
-          <p style="color:#00c853">Tổng thắng: ${(u.totalWon||0).toLocaleString()}đ</p>
+          <p style="color:#ffd700">Số dư: ${(u.points||0).toLocaleString('vi-VN')}đ</p>
+          <p style="color:#00c853">Tổng thắng: ${(u.totalWon||0).toLocaleString('vi-VN')}đ</p>
           <p style="color:#00c853">Số lượt quay: ${u.totalSpins||0}</p>
           <p style="display:none;color:#ef4444" id="pw_${u.id}">🔑 MK: <b>${u.pass||'?'}</b></p>
           <div class="actions">
             <button class="btn-eye" onclick="togglePw('${u.id}')">👁️ MK</button>
-            <button class="btn-plus" onclick="customChangeBalance('${u.id}')">± Điểm</button>
+            <button class="btn-plus" onclick="customChangeBalance('${u.id}')">± Tiền</button>
             <button class="btn-minus" onclick="resetUserSpins('${u.id}','${u.name}')">🔄 Reset</button>
             <button class="btn-minus" onclick="deleteUser('${u.id}','${u.name}')">🗑 Xóa</button>
           </div>
@@ -690,7 +790,7 @@ async function renderAdminPanel(){
     c.innerHTML = list.length===0?'<div class="empty">Không có đơn nạp chờ</div>':list.map(d=>`
       <div class="item-box pending">
         <h4>👤 ${d.name}</h4>
-        <p>Số tiền: <b style="color:#ffd700">${(d.amount||0).toLocaleString()}đ</b></p>
+        <p>Số tiền: <b style="color:#ffd700">${(d.amount||0).toLocaleString('vi-VN')}đ</b></p>
         <p style="font-size:11px;color:#6b7280">Mã: ${d.code||'N/A'}</p>
         <p style="font-size:11px;color:#6b7280">${new Date(d.time).toLocaleString('vi-VN')}</p>
         <div style="display:flex;gap:6px;margin-top:8px">
@@ -698,15 +798,22 @@ async function renderAdminPanel(){
           <button class="btn btn-danger" style="padding:8px;font-size:12px;flex:1" onclick="rejectDepositUI('${d.id}')">❌ Hủy</button>
         </div>
       </div>`).join('');
-  } else if(currentAdminTab==='adminDeposit'){
-    const u = allUsersCache['_admin_']||{};
-    c.innerHTML = `
-      <div class="balance"><div class="label">Điểm Admin</div><div class="num">${(u.points||0).toLocaleString()}đ</div></div>
-      <div class="deposit-box">
-        <h4 style="color:#ffd700;margin-bottom:12px;font-size:15px">💰 Nạp điểm vào ví Admin</h4>
-        <input type="number" id="adminDepositAmount" placeholder="Nhập số điểm" min="2000">
-        <button class="btn" onclick="adminDepositSelf()">➕ Cộng vào ví</button>
-      </div>`;
+  } else if(currentAdminTab==='withdrawals'){
+    const snap = await get(ref(db,'withdrawals'));
+    const data = snap.val()||{};
+    const list = Object.entries(data).map(([id,d])=>({id,...d})).filter(d=>d.status==='pending').reverse();
+    c.innerHTML = list.length===0?'<div class="empty">Không có yêu cầu rút tiền</div>':list.map(d=>`
+      <div class="item-box pending">
+        <h4>👤 ${d.name}</h4>
+        <p>Số tiền: <b style="color:#ffd700">${(d.amount||0).toLocaleString('vi-VN')}đ</b></p>
+        <p>NH: <b>${d.bank}</b> - STK: <b>${d.stk}</b></p>
+        <p>Chủ TK: <b>${d.owner}</b></p>
+        <p style="font-size:11px;color:#6b7280">${new Date(d.time).toLocaleString('vi-VN')}</p>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn" style="padding:8px;font-size:12px;flex:1" onclick="approveWithdraw('${d.id}')">✅ Đã chuyển</button>
+          <button class="btn btn-danger" style="padding:8px;font-size:12px;flex:1" onclick="rejectWithdrawUI('${d.id}')">❌ Từ chối</button>
+        </div>
+      </div>`).join('');
   } else if(currentAdminTab==='history'){
     const snap = await get(ref(db,'spinHistory'));
     const data = snap.val()||{};
@@ -720,7 +827,7 @@ async function renderAdminPanel(){
         <div class="history-row">
           <h4>🎁 ${h.prize}</h4>
           <p>👤 ${h.name}</p>
-          <p>💰 +${h.value}đ</p>
+          <p>💰 +${(h.value||0).toLocaleString('vi-VN')}đ</p>
           <p style="font-size:11px;color:#6b7280">${new Date(h.time).toLocaleString('vi-VN')}</p>
         </div>`).join('')}`;
   } else if(currentAdminTab==='settings'){
@@ -732,18 +839,36 @@ async function renderAdminPanel(){
       <input type="file" id="logoFile" accept="image/*" style="display:none" onchange="uploadLogo(this)">
       <div id="logoStatus" style="text-align:center;color:#ffd700;font-size:13px;margin-bottom:10px"></div>
       <button class="btn btn-secondary" onclick="resetLogo()" style="margin-bottom:22px">🔄 Reset logo</button>
+      
       <p style="color:#ffd700;margin-bottom:12px;font-weight:700">💳 Thông tin NH (nhận nạp)</p>
-      <input id="setBank" placeholder="Tên NH" value="${b.bank||''}">
+      <label style="font-size:13px;color:#9ca3af;display:block;margin-bottom:5px">Chọn ngân hàng:</label>
+      <select id="setBank" style="width:100%;padding:12px 14px;background:#0a0e17;border:1.5px solid #1f2937;border-radius:10px;color:#fff;margin-bottom:10px;font-size:14px">
+        ${VN_BANKS.map(bk => `<option value="${bk}" ${bk===b.bank?'selected':''}>${bk}</option>`).join('')}
+      </select>
+      
       <input id="setStk" placeholder="Số TK admin" value="${b.stk||''}">
       <input id="setOwner" placeholder="Chủ TK" value="${b.owner||''}">
       <input id="setPrefix" placeholder="Tiền tố mã nạp" value="${b.prefix||''}">
-      <button class="btn" onclick="saveBankInfo()">💾 Lưu</button>`;
+      <button class="btn" onclick="saveBankInfo()">💾 Lưu thông tin</button>`;
   }
 }
 
+window.saveCheckinSettings = async () => {
+  const bonus = parseInt(document.getElementById('checkinBonusInput').value);
+  const max = parseInt(document.getElementById('checkinMaxInput').value);
+  if(!bonus || bonus < 1000) return window.notif('Thưởng phải >= 1.000đ', true);
+  if(!max || max < bonus) return window.notif('Tối đa phải >= thưởng mỗi lần', true);
+  dailyBonus = bonus;
+  maxDailyTotal = max;
+  await set(ref(db,'settings/checkin'),{bonus: dailyBonus, max: maxDailyTotal});
+  updateCheckinUI();
+  window.notif('✅ Đã lưu cấu hình điểm danh!');
+  renderAdminPanel();
+};
+
 window.saveSpinCost = async () => {
   const val = parseInt(document.getElementById('spinCostInput').value);
-  if(!val || val < 1) return window.notif('Giá phải >= 1đ', true);
+  if(!val || val < 1000) return window.notif('Giá phải >= 1.000đ', true);
   spinCost = val;
   await set(ref(db,'settings/wheel'),{
     prizes: wheelPrizes,
@@ -753,7 +878,7 @@ window.saveSpinCost = async () => {
   });
   updateSpinCostUI();
   updateSpinButtonUI();
-  window.notif('✅ Đã lưu giá '+spinCost+'đ/lượt!');
+  window.notif('✅ Đã lưu giá '+spinCost.toLocaleString('vi-VN')+'đ/lượt!');
   renderAdminPanel();
 };
 
@@ -829,6 +954,37 @@ window.removeSeq = (i) => {
   renderAdminPanel();
 };
 
+// HÀM PARSE DÁN NHANH
+window.parseBulkSequence = () => {
+  const raw = document.getElementById('bulkSeqInput').value.trim();
+  if(!raw) return window.notif('Dán dãy số vào ô trước!', true);
+  
+  const parts = raw.split(/[\s\-,;]+/).filter(x=>x!=='');
+  let added = 0;
+  
+  for(const part of parts){
+    let num = parseInt(part);
+    if(isNaN(num) || num < 0) continue;
+    
+    // Nếu số nhập < 1000, tự động nhân với 1000 (VD gõ 1 = 1000đ)
+    if(num > 0 && num < 1000) num = num * 1000;
+    
+    // Tìm giải phù hợp trong danh sách
+    const matchedPrize = wheelPrizes.find(p => p.value === num);
+    
+    if(matchedPrize){
+      wheelSequence.push({label:matchedPrize.label, value:matchedPrize.value});
+    } else {
+      wheelSequence.push({label: num.toLocaleString('vi-VN')+'đ', value: num});
+    }
+    added++;
+  }
+  
+  document.getElementById('bulkSeqInput').value='';
+  renderAdminPanel();
+  window.notif(`✅ Đã thêm ${added} lượt vào kịch bản!`);
+};
+
 window.saveWheel = async () => {
   await set(ref(db,'settings/wheel'),{
     prizes: wheelPrizes,
@@ -852,17 +1008,17 @@ window.togglePw = (id) => {
 };
 
 window.customChangeBalance = async (uid) => {
-  const amt = parseInt(prompt('Nhập số điểm (âm để trừ):'));
+  const amt = parseInt(prompt('Nhập số tiền (âm để trừ):'));
   if(!amt) return;
   const snap = await get(ref(db,'users/'+uid));
   const u = snap.val(); if(!u) return;
   const nb = Math.max(0,(u.points||0)+amt);
   await update(ref(db,'users/'+uid),{points:nb});
-  window.notif(`${amt>0?'+':''}${amt}đ`);
+  window.notif(`${amt>0?'+':''}${amt.toLocaleString('vi-VN')}đ`);
 };
 
 window.resetUserSpins = async (uid,name) => {
-  if(!confirm(`Reset lượt quay của "${name}" về 0? (Điểm giữ nguyên)`)) return;
+  if(!confirm(`Reset lượt quay của "${name}" về 0? (Tiền giữ nguyên)`)) return;
   await update(ref(db,'users/'+uid),{totalSpins:0});
   window.notif('Đã reset lượt quay!');
 };
@@ -873,27 +1029,12 @@ window.deleteUser = async (uid,name) => {
   window.notif('Đã xóa user');
 };
 
-window.adminDepositSelf = async () => {
-  const inp = document.getElementById('adminDepositAmount');
-  const amt = parseInt(inp.value);
-  if(!amt||amt<2000) return window.notif('Tối thiểu 2.000đ',true);
-  const snap = await get(ref(db,'users/_admin_'));
-  const u = snap.val()||{};
-  const newBal = (u.points||0)+amt;
-  await update(ref(db,'users/_admin_'),{points:newBal});
-  inp.value='';
-  window.notif(`Đã cộng ${amt.toLocaleString()}đ! Điểm: ${newBal.toLocaleString()}đ`);
-  renderAdminPanel();
-};
-
 window.approveDeposit = async (id,uid,amount) => {
   const snap = await get(ref(db,'deposits/'+id));
   const d = snap.val(); if(!d) return;
   const uSnap = await get(ref(db,'users/'+uid));
   const u = uSnap.val(); if(!u) return window.notif('User không tồn tại',true);
-  await update(ref(db,'users/'+uid),{
-    points:(u.points||0)+amount
-  });
+  await update(ref(db,'users/'+uid),{points:(u.points||0)+amount});
   await update(ref(db,'deposits/'+id),{status:'approved',approvedAt:Date.now()});
   if(u.deposits){
     for(let i=0;i<u.deposits.length;i++){
@@ -904,7 +1045,7 @@ window.approveDeposit = async (id,uid,amount) => {
     }
     await update(ref(db,'users/'+uid),{deposits:u.deposits});
   }
-  window.notif('Đã duyệt +'+amount.toLocaleString()+'đ');
+  window.notif('Đã duyệt +'+amount.toLocaleString('vi-VN')+'đ');
   renderAdminPanel();
 };
 
@@ -931,6 +1072,58 @@ window.rejectDeposit = async (id,reason) => {
     await update(ref(db,'users/'+d.uid),{deposits:u.deposits});
   }
   window.notif('Đã hủy đơn!');
+  renderAdminPanel();
+};
+
+window.approveWithdraw = async (id) => {
+  const snap = await get(ref(db,'withdrawals/'+id));
+  const d = snap.val(); if(!d) return;
+  await update(ref(db,'withdrawals/'+id),{status:'approved',approvedAt:Date.now()});
+  if(d.uid){
+    const uSnap = await get(ref(db,'users/'+d.uid));
+    const u = uSnap.val();
+    if(u && u.withdrawals){
+      for(let i=0;i<u.withdrawals.length;i++){
+        if(u.withdrawals[i].time===d.time){
+          u.withdrawals[i].status='approved';
+          break;
+        }
+      }
+      await update(ref(db,'users/'+d.uid),{withdrawals:u.withdrawals});
+    }
+  }
+  window.notif('✅ Đã duyệt!');
+  renderAdminPanel();
+};
+
+window.rejectWithdrawUI = (id) => {
+  const reason = prompt('Lý do từ chối:','Thông tin không hợp lệ');
+  if(reason===null) return;
+  rejectWithdraw(id, reason);
+};
+
+window.rejectWithdraw = async (id,reason) => {
+  const snap = await get(ref(db,'withdrawals/'+id));
+  const d = snap.val(); if(!d) return;
+  await update(ref(db,'withdrawals/'+id),{status:'rejected',reason,rejectedAt:Date.now()});
+  if(d.uid){
+    const uSnap = await get(ref(db,'users/'+d.uid));
+    const u = uSnap.val();
+    if(u){
+      await update(ref(db,'users/'+d.uid),{points:(u.points||0)+d.amount});
+      if(u.withdrawals){
+        for(let i=0;i<u.withdrawals.length;i++){
+          if(u.withdrawals[i].time===d.time){
+            u.withdrawals[i].status='rejected';
+            u.withdrawals[i].reason=reason;
+            break;
+          }
+        }
+        await update(ref(db,'users/'+d.uid),{withdrawals:u.withdrawals});
+      }
+    }
+  }
+  window.notif('Đã từ chối + hoàn tiền!');
   renderAdminPanel();
 };
 
@@ -971,7 +1164,7 @@ window.resetLogo = async () => {
 };
 
 window.saveBankInfo = async () => {
-  const bank = document.getElementById('setBank').value.trim();
+  const bank = document.getElementById('setBank').value;
   const stk = document.getElementById('setStk').value.trim();
   const owner = document.getElementById('setOwner').value.trim();
   const prefix = document.getElementById('setPrefix').value.trim();
