@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop Acc FF Clone</title>
-<style>i
+<title>Vòng Quay May Mắn - Kiếm Điểm</title>
+<style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 body{background:#0a0e17;color:#e8eaed;min-height:100vh;line-height:1.5}
 header{background:linear-gradient(135deg,#00c853,#00a844);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,200,83,.35)}
@@ -14,46 +14,27 @@ header{background:linear-gradient(135deg,#00c853,#00a844);padding:14px 20px;disp
 .user-area{display:flex;gap:10px;align-items:center}
 .user-icon{width:42px;height:42px;border-radius:50%;background:#fff;color:#00a844;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;cursor:pointer;border:2.5px solid #ffd700}
 main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
-@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
-.card{background:#131826;border-radius:12px;overflow:hidden;border:1px solid #1f2937;cursor:pointer;position:relative;transition:.25s}
-.card:hover{transform:translateY(-4px);border-color:#00c853}
-.card .img-wrap{width:100%;aspect-ratio:1/1;overflow:hidden;background:#1f2937;position:relative}
-.card .img-wrap img{width:100%;height:100%;object-fit:cover}
-.card .icon-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px;background:linear-gradient(135deg,#1f2937,#131826)}
-.card .price-bar{padding:8px 10px;background:#0a0e17;text-align:center;border-top:1px solid #1f2937}
-.card .price{color:#ffd700;font-size:15px;font-weight:800}
-.card .out-l{position:absolute;top:8px;left:8px;background:rgba(239,68,68,.95);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:800}
-.card .stock-l{position:absolute;top:8px;right:8px;background:rgba(0,200,83,.95);color:#fff;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:800}
-.rank-section{margin-top:30px}
-.rank-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
-.rank-header h2{color:#ffd700;font-size:20px;font-weight:800}
-.rank-tabs{display:flex;gap:8px}
-.rank-tabs button{padding:8px 16px;background:#1f2937;color:#e8eaed;border:none;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700}
-.rank-tabs button.active{background:linear-gradient(135deg,#00c853,#00a844);color:#fff}
-.rank-list{display:flex;flex-direction:column;gap:8px}
-.rank-item{background:#131826;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;border:1px solid #1f2937}
-.rank-item.top1{background:linear-gradient(135deg,#3d2f00,#131826);border-color:#ffd700}
-.rank-item.top2{background:linear-gradient(135deg,#2a2a2a,#131826);border-color:#c0c0c0}
-.rank-item.top3{background:linear-gradient(135deg,#2a1e0e,#131826);border-color:#cd7f32}
-.rank-num{width:36px;height:36px;border-radius:50%;background:#0a0e17;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#ffd700;flex-shrink:0}
-.top1 .rank-num{background:linear-gradient(135deg,#ffd700,#ffb700);color:#000}
-.top2 .rank-num{background:linear-gradient(135deg,#e0e0e0,#a0a0a0);color:#000}
-.top3 .rank-num{background:linear-gradient(135deg,#cd7f32,#8b5a2b);color:#fff}
-.rank-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#00c853,#00a844);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
-.rank-name{font-weight:700;font-size:14px;color:#fff}
-.rank-amount{font-size:12px;color:#ffd700;font-weight:700}
-.contact-float{position:fixed;bottom:20px;right:20px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#00c853,#00a844);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:0 8px 24px rgba(0,200,83,.5);z-index:998;border:3px solid #fff}
+.card{background:#131826;border-radius:16px;padding:20px;border:1px solid #1f2937;margin-bottom:16px}
+.balance-big{background:linear-gradient(135deg,#00c853,#00a844);padding:24px;border-radius:16px;text-align:center;margin-bottom:16px}
+.balance-big .label{font-size:14px;color:rgba(255,255,255,.85)}
+.balance-big .num{font-size:42px;font-weight:800;color:#ffd700;margin-top:6px}
+.wheel-wrap{position:relative;width:100%;max-width:380px;margin:0 auto 20px;aspect-ratio:1/1}
+.wheel{width:100%;height:100%;border-radius:50%;position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,1);border:8px solid #ffd700;box-shadow:0 0 40px rgba(255,215,0,.4)}
+.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;background:linear-gradient(135deg,#ffd700,#ffb700);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:10;border:4px solid #fff;box-shadow:0 0 20px rgba(0,0,0,.5)}
+.wheel-pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:30px solid #ef4444;z-index:11;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.spin-btn{width:100%;padding:18px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:14px;font-weight:800;font-size:18px;cursor:pointer;margin-top:10px;box-shadow:0 6px 20px rgba(239,68,68,.5);text-transform:uppercase;letter-spacing:1px}
+.spin-btn:disabled{opacity:.5;cursor:not-allowed;background:linear-gradient(135deg,#4b5563,#374151)}
+.spin-btn:not(:disabled):hover{transform:translateY(-2px)}
+.btn{width:100%;padding:12px;background:linear-gradient(135deg,#00c853,#00a844);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px;margin-top:8px}
+.btn-secondary{background:#1f2937!important}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626)!important}
+.btn-gold{background:linear-gradient(135deg,#ffd700,#ffb700)!important;color:#000!important}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;z-index:999;padding:15px}
 .modal-bg.show{display:flex}
 .modal{background:#131826;border-radius:18px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid #1f2937}
 .modal h2{margin-bottom:16px;color:#00c853;font-size:20px;font-weight:800}
 .modal input,.modal textarea,.modal select{width:100%;padding:12px 14px;background:#0a0e17;border:1.5px solid #1f2937;border-radius:10px;color:#fff;margin-bottom:10px;font-size:14px}
 .modal textarea{min-height:80px;resize:vertical}
-.modal .btn{width:100%;padding:12px;background:linear-gradient(135deg,#00c853,#00a844);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px;margin-top:5px}
-.btn-secondary{background:#1f2937!important}
-.btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626)!important}
 .link-small{text-align:center;margin-top:14px;font-size:13px}
 .link-small a{color:#ffd700;cursor:pointer;text-decoration:none;font-weight:600}
 .admin-link{text-align:center;margin-top:18px;padding-top:16px;border-top:1px solid #1f2937}
@@ -71,24 +52,10 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 .balance .num{font-size:32px;font-weight:800;color:#ffd700;margin-top:4px}
 .admin-badge{background:linear-gradient(135deg,#ffd700,#ffb700);color:#000;padding:5px 11px;border-radius:14px;font-size:11px;font-weight:800}
 .deposit-box{background:#0a0e17;padding:14px;border-radius:12px;margin-bottom:14px;border:1.5px solid #1f2937}
-.deposit-box .code{background:#131826;padding:12px;border-radius:10px;font-family:monospace;font-size:15px;color:#ffd700;margin:8px 0;word-break:break-all;text-align:center;border:1.5px dashed #00c853;font-weight:700}
-.qr-img{width:100%;max-width:300px;margin:0 auto 12px;display:block;border-radius:12px;background:#fff;padding:8px}
-.notif{position:fixed;top:80px;right:20px;background:linear-gradient(135deg,#00c853,#00a844);color:#fff;padding:14px 22px;border-radius:12px;font-weight:700;font-size:14px;z-index:9999;max-width:280px}
+.notif{position:fixed;top:80px;right:20px;background:linear-gradient(135deg,#00c853,#00a844);color:#fff;padding:14px 22px;border-radius:12px;font-weight:700;font-size:14px;z-index:9999;max-width:280px;animation:slideIn .3s}
 .notif.error{background:linear-gradient(135deg,#ef4444,#dc2626)}
+@keyframes slideIn{from{transform:translateX(400px)}to{transform:translateX(0)}}
 .empty{text-align:center;color:#4b5563;padding:60px 20px;font-style:italic}
-.detail-img{width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:14px}
-.detail-desc{background:#0a0e17;padding:12px;border-radius:10px;font-size:14px;color:#9ca3af;margin:12px 0;white-space:pre-wrap}
-.img-preview{width:100%;max-height:180px;object-fit:contain;border-radius:10px;margin-bottom:10px;background:#0a0e17;display:none}
-.upload-btn{background:#0a0e17;color:#e8eaed;padding:12px;border-radius:10px;text-align:center;cursor:pointer;margin-bottom:12px;font-size:14px;border:2px dashed #00c853;font-weight:600}
-.loading{text-align:center;color:#ffd700;font-size:13px;margin-bottom:10px;font-weight:600}
-.amount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.amount-grid button{padding:10px;background:#0a0e17;color:#e8eaed;border:1.5px solid #1f2937;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
-.acc-list{background:#0a0e17;border-radius:10px;padding:10px;margin-bottom:12px;max-height:200px;overflow-y:auto}
-.acc-list .acc-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#131826;border-radius:8px;margin-bottom:6px;font-family:monospace;font-size:13px}
-.acc-list .acc-item span{color:#00c853;word-break:break-all;flex:1;margin-right:8px}
-.acc-list .acc-item button{background:#ef4444;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;font-weight:700}
-.acc-empty{text-align:center;color:#4b5563;font-size:12px;padding:10px;font-style:italic}
-.search-box{width:100%;padding:12px 14px;background:#0a0e17;border:1.5px solid #1f2937;border-radius:10px;color:#fff;margin-bottom:12px;font-size:14px}
 .user-row{background:#0a0e17;padding:12px;border-radius:10px;margin-bottom:10px;border-left:3px solid #00c853}
 .user-row h4{font-size:14px;margin-bottom:5px;color:#ffd700;font-weight:700}
 .user-row p{font-size:12px;color:#9ca3af;margin-bottom:3px}
@@ -100,17 +67,66 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 .history-row{background:#0a0e17;padding:12px;border-radius:10px;margin-bottom:10px;border-left:3px solid #00c853}
 .history-row h4{font-size:14px;color:#ffd700;font-weight:700;margin-bottom:6px}
 .history-row p{font-size:13px;color:#9ca3af;margin-bottom:3px}
-.history-row .acc{font-family:monospace;color:#00c853;font-weight:700}
+.search-box{width:100%;padding:12px 14px;background:#0a0e17;border:1.5px solid #1f2937;border-radius:10px;color:#fff;margin-bottom:12px;font-size:14px}
+.prize-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0a0e17;border-radius:10px;margin-bottom:8px;border-left:3px solid #ffd700}
+.prize-item span{color:#ffd700;font-weight:700}
+.prize-item button{background:#ef4444;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-weight:700}
+.prize-item button:disabled{opacity:.4;cursor:not-allowed}
+.checkin-card{background:linear-gradient(135deg,#3d2f00,#131826);border:1px solid #ffd700;border-radius:14px;padding:20px;text-align:center;margin-bottom:16px}
+.checkin-card h3{color:#ffd700;margin-bottom:10px;font-size:18px}
+.checkin-card p{font-size:13px;color:#9ca3af;margin-bottom:12px}
+.checkin-card button{padding:14px 30px;background:linear-gradient(135deg,#ffd700,#ffb700);color:#000;border:none;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+.checkin-card button:disabled{opacity:.5;cursor:not-allowed}
+.rank-item{background:#131826;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;border:1px solid #1f2937;margin-bottom:8px}
+.rank-item.top1{background:linear-gradient(135deg,#3d2f00,#131826);border-color:#ffd700}
+.rank-item.top2{background:linear-gradient(135deg,#2a2a2a,#131826);border-color:#c0c0c0}
+.rank-item.top3{background:linear-gradient(135deg,#2a1e0e,#131826);border-color:#cd7f32}
+.rank-num{width:36px;height:36px;border-radius:50%;background:#0a0e17;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#ffd700;flex-shrink:0}
+.top1 .rank-num{background:linear-gradient(135deg,#ffd700,#ffb700);color:#000}
+.top2 .rank-num{background:linear-gradient(135deg,#e0e0e0,#a0a0a0);color:#000}
+.top3 .rank-num{background:linear-gradient(135deg,#cd7f32,#8b5a2b);color:#fff}
+.rank-name{font-weight:700;font-size:14px;color:#fff}
+.rank-amount{font-size:12px;color:#ffd700;font-weight:700}
+.spin-cost-box{background:linear-gradient(135deg,#ef4444,#dc2626);padding:14px;border-radius:12px;text-align:center;margin-bottom:14px}
+.spin-cost-box .label{font-size:13px;color:rgba(255,255,255,.9)}
+.spin-cost-box .val{font-size:22px;font-weight:800;color:#ffd700;margin-top:4px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo" id="logo">🔥 SHOP ACC FF <span>CLONE</span></div>
+<div class="logo" id="logo">🎡 VÒNG QUAY <span>MAY MẮN</span></div>
 <div class="user-area" id="userArea"></div>
 </header>
-<main><div id="products"></div><div id="rankSection"></div></main>
-<div class="contact-float" onclick="contactAdmin()">💬</div>
+<main>
+  <div class="balance-big">
+    <div class="label">💎 Điểm của bạn</div>
+    <div class="num" id="userPoints">0đ</div>
+  </div>
+  <div class="spin-cost-box">
+    <div class="label">🎫 Giá mỗi lượt quay</div>
+    <div class="val" id="spinCostDisplay">5đ</div>
+  </div>
+  <div class="card">
+    <h2 style="color:#ffd700;margin-bottom:16px;text-align:center">🎡 Vòng Quay May Mắn</h2>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer"></div>
+      <div class="wheel" id="wheel"></div>
+      <div class="wheel-center">🎁</div>
+    </div>
+    <button class="spin-btn" id="spinBtn" onclick="spinWheel()">🎰 QUAY NGAY (5đ)</button>
+  </div>
+  <div class="checkin-card">
+    <h3>📅 Điểm Danh Hàng Ngày</h3>
+    <p id="checkinStatus">Nhận +2 điểm mỗi ngày (tối đa 30đ)</p>
+    <button id="checkinBtn" onclick="doCheckin()">📅 ĐIỂM DANH</button>
+  </div>
+  <div class="card">
+    <h2 style="color:#ffd700;margin-bottom:14px">🏆 Bảng Xếp Hạng</h2>
+    <div id="rankList"><div class="empty">Chưa có ai</div></div>
+  </div>
+</main>
 
+<!-- Auth Modal -->
 <div class="modal-bg" id="authModal"><div class="modal">
 <h2 id="authTitle">Đăng nhập</h2>
 <input id="authName" placeholder="Tên đăng nhập">
@@ -120,6 +136,7 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 <div class="admin-link"><a onclick="showAdminLogin()">🔐 Đăng nhập Admin</a></div>
 </div></div>
 
+<!-- Admin Login -->
 <div class="modal-bg" id="adminLoginModal"><div class="modal">
 <h2>🔐 Đăng nhập Admin</h2>
 <input id="adminUser" placeholder="Tên admin">
@@ -128,50 +145,33 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 <button class="btn btn-secondary" onclick="closeModal('adminLoginModal')">Quay lại</button>
 </div></div>
 
+<!-- User Panel -->
 <div class="modal-bg" id="userModal"><div class="modal">
 <h2>👤 Tài khoản</h2>
-<div class="balance"><div class="label">Số dư hiện tại</div><div class="num" id="userBalance">0đ</div></div>
+<div class="balance"><div class="label">Điểm hiện tại</div><div class="num" id="userBalance">0đ</div></div>
 <div class="panel-tabs-v">
-<button onclick="showTab('wallet')" id="tabWallet" class="active">💰 Ví & Nạp tiền</button>
-<button onclick="showTab('cart')" id="tabCart">🛒 Giỏ hàng</button>
-<button onclick="showTab('history')" id="tabHistory">📜 Lịch sử mua</button>
-<button onclick="showTab('deposits')" id="tabDeposits">💳 Lịch sử nạp</button>
+<button onclick="showTab('withdraw')" id="tabWithdraw" class="active">💸 Rút điểm</button>
+<button onclick="showTab('history')" id="tabHistory">📜 Lịch sử quay</button>
+<button onclick="showTab('withdrawals')" id="tabWithdrawals">💳 Lịch sử rút</button>
 </div>
 <div id="panelContent"></div>
 <button class="btn btn-secondary" onclick="logout()">Đăng xuất</button>
 <button class="btn btn-secondary" onclick="closeModal('userModal')">Đóng</button>
 </div></div>
 
+<!-- Admin Panel -->
 <div class="modal-bg" id="adminModal"><div class="modal" style="max-width:620px">
 <h2>🔐 Admin Panel <span class="admin-badge">ADMIN</span></h2>
 <div class="panel-tabs-v">
-<button onclick="showAdminTab('add')" id="atabAdd" class="active">➕ Thêm sản phẩm</button>
-<button onclick="showAdminTab('products')" id="atabProducts">📦 Quản lý SP</button>
+<button onclick="showAdminTab('wheel')" id="atabWheel" class="active">🎡 Cấu hình vòng quay</button>
 <button onclick="showAdminTab('users')" id="atabUsers">👥 Danh sách user</button>
-<button onclick="showAdminTab('deposits')" id="atabDeposits">💳 Duyệt nạp tiền</button>
-<button onclick="showAdminTab('adminDeposit')" id="atabAdminDeposit">💰 Nạp tiền admin</button>
-<button onclick="showAdminTab('history')" id="atabHistory">📜 Lịch sử bán</button>
-<button onclick="showAdminTab('rankManage')" id="atabRankManage">🏆 Quản lý xếp hạng</button>
-<button onclick="showAdminTab('settings')" id="atabSettings">⚙️ Cài đặt shop</button>
+<button onclick="showAdminTab('withdrawals')" id="atabWithdrawals">💳 Duyệt rút điểm</button>
+<button onclick="showAdminTab('history')" id="atabHistory">📜 Lịch sử quay</button>
+<button onclick="showAdminTab('settings')" id="atabSettings">⚙️ Cài đặt</button>
 </div>
 <div id="adminContent"></div>
 <button class="btn btn-secondary" onclick="logout()">Đăng xuất Admin</button>
 <button class="btn btn-secondary" onclick="closeModal('adminModal')">Đóng</button>
-</div></div>
-
-<div class="modal-bg" id="productModal"><div class="modal" id="productModalContent"></div></div>
-<div class="modal-bg" id="depositModal"><div class="modal" id="depositModalContent"></div></div>
-<div class="modal-bg" id="addAccModal"><div class="modal" id="addAccModalContent"></div></div>
-
-<div class="modal-bg" id="contactModal"><div class="modal">
-<h2>💬 Liên hệ Admin</h2>
-<div class="deposit-box" style="text-align:center">
-<p style="font-size:13px;color:#9ca3af;margin-bottom:6px">Zalo / SĐT</p>
-<div class="code" style="font-size:22px">0865561731</div>
-</div>
-<button class="btn" onclick="openZalo()">💬 Chat Zalo</button>
-<button class="btn btn-secondary" onclick="window.location.href='tel:0865561731'">📞 Gọi điện</button>
-<button class="btn btn-secondary" onclick="closeModal('contactModal')">Đóng</button>
 </div></div>
 
 <script type="module">
@@ -190,14 +190,16 @@ const firebaseConfig = {
 const IMGBB_KEY = "11fa26a3d2a300961577fa631bfc603c";
 const ADMIN_USER = "admin", ADMIN_PASS = "phc51580", ADMIN_PHONE = "0865561731";
 const ZALO_LINK = "https://zalo.me/" + ADMIN_PHONE;
+const DAILY_BONUS = 2;
+const MAX_DAILY_TOTAL = 30;
+const MIN_WITHDRAW = 100;
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-let currentUser = null, isRegisterMode = false, currentTab = 'wallet', currentAdminTab = 'add', currentRankTab = 'deposit';
-let userDataCache = {}, bankInfo = { bank:'MBBank', stk:ADMIN_PHONE, owner:'PHUC', prefix:'nap-phuc-', qr:'' }, shopLogo = '';
-let tempAccList = [], tempAccProductId = '', tempNewProductAccs = [];
-let allUsersCache = {}, allProductsCache = {};
+let currentUser = null, isRegisterMode = false, currentTab = 'withdraw', currentAdminTab = 'wheel';
+let userDataCache = {}, bankInfo = { bank:'MBBank', stk:ADMIN_PHONE, owner:'PHUC', prefix:'rut-', qr:'' }, shopLogo = '';
+let allUsersCache = {}, wheelPrizes = [], wheelSequence = [], wheelMode = 'random', spinCost = 5, isSpinning = false;
 
 function saveSession(n){localStorage.setItem('shop_user',n)}
 function getSession(){return localStorage.getItem('shop_user')}
@@ -211,35 +213,45 @@ window.notif = (msg, err=false) => {
   setTimeout(()=>el.remove(), 2800);
 };
 
-window.contactAdmin = () => document.getElementById('contactModal').classList.add('show');
-window.openZalo = () => { window.open(ZALO_LINK,'_blank'); closeModal('contactModal'); };
 window.closeModal = (id) => document.getElementById(id).classList.remove('show');
 
 onValue(ref(db,'settings/bank'), s => { if(s.val()) bankInfo = {...bankInfo, ...s.val()}; });
 onValue(ref(db,'settings/logo'), s => { shopLogo = s.val()||''; renderLogo(); });
+onValue(ref(db,'settings/wheel'), s => {
+  const val = s.val();
+  if(val && Array.isArray(val.prizes) && val.prizes.length>0) wheelPrizes = val.prizes;
+  else wheelPrizes = [
+    {label:'1đ', value:1}, {label:'5đ', value:5}, {label:'10đ', value:10},
+    {label:'20đ', value:20}, {label:'2đ', value:2}, {label:'50đ', value:50},
+    {label:'1đ', value:1}, {label:'10đ', value:10}
+  ];
+  wheelSequence = (val && Array.isArray(val.sequence)) ? val.sequence : [];
+  wheelMode = (val && val.mode) ? val.mode : 'random';
+  spinCost = (val && typeof val.spinCost === 'number') ? val.spinCost : 5;
+  renderWheel();
+  updateSpinCostUI();
+  updateSpinButtonUI();
+  if (currentAdminTab === 'wheel' && document.getElementById('adminModal').classList.contains('show')) renderAdminPanel();
+});
 onValue(ref(db,'users'), s => {
   allUsersCache = s.val() || {};
   renderRanking();
-  if ((currentAdminTab === 'users' || currentAdminTab === 'rankManage') && document.getElementById('adminModal').classList.contains('show')) {
-    renderAdminPanel();
-  }
   if (currentUser && document.getElementById('userModal').classList.contains('show')) {
     const fresh = allUsersCache[currentUser.key];
     if (fresh) { userDataCache = fresh; currentUser = { key: currentUser.key, ...fresh }; renderPanel(); }
   }
-});
-onValue(ref(db,'products'), s => {
-  allProductsCache = s.val() || {};
-  if (document.getElementById('products')) renderProducts();
-  if (currentAdminTab === 'products' && document.getElementById('adminModal').classList.contains('show')) {
-    renderAdminPanel();
-  }
+  if (currentAdminTab === 'users' && document.getElementById('adminModal').classList.contains('show')) renderAdminPanel();
 });
 
 function renderLogo(){
   const el = document.getElementById('logo');
   if (shopLogo) el.innerHTML = `<img src="${shopLogo}">`;
-  else el.innerHTML = `🔥 SHOP ACC FF <span>CLONE</span>`;
+  else el.innerHTML = `🎡 VÒNG QUAY <span>MAY MẮN</span>`;
+}
+
+function updateSpinCostUI(){
+  const el = document.getElementById('spinCostDisplay');
+  if(el) el.textContent = spinCost.toLocaleString()+'đ';
 }
 
 window.toggleAuth = () => { isRegisterMode = !isRegisterMode; updateAuthUI(); };
@@ -261,7 +273,7 @@ window.doAuth = async () => {
   const existing = snap.val();
   if(isRegisterMode){
     if(existing) return window.notif('Tên đã tồn tại!',true);
-    await set(ref(db,'users/'+key),{name,pass,balance:0,totalDeposited:0,totalPurchased:0,cart:[],history:[],deposits:[],createdAt:Date.now()});
+    await set(ref(db,'users/'+key),{name,pass,points:0,totalWon:0,totalSpins:0,history:[],withdrawals:[],lastCheckin:0,checkinTotalToday:0,checkinDate:'',createdAt:Date.now()});
     window.notif('Đăng ký thành công!');
   } else {
     if(!existing) return window.notif('Tên không tồn tại!',true);
@@ -285,7 +297,7 @@ window.doAdminLogin = async () => {
   const u = document.getElementById('adminUser').value.trim();
   const p = document.getElementById('adminPass').value;
   if(u!==ADMIN_USER||p!==ADMIN_PASS) return window.notif('Sai tên hoặc MK admin!',true);
-  await set(ref(db,'users/_admin_'),{name:'ADMIN',pass:ADMIN_PASS,balance:0,totalDeposited:0,totalPurchased:0,cart:[],history:[],deposits:[],isAdmin:true,createdAt:Date.now()});
+  await set(ref(db,'users/_admin_'),{name:'ADMIN',pass:ADMIN_PASS,points:0,totalWon:0,totalSpins:0,history:[],withdrawals:[],lastCheckin:0,isAdmin:true,createdAt:Date.now()});
   saveSession('_admin_');
   await loadCurrentUser();
   closeModal('adminLoginModal');
@@ -315,6 +327,10 @@ async function loadCurrentUser(){
   currentUser = { key, ...data };
   userDataCache = data;
   renderUserArea();
+  updateBalanceUI();
+  updateCheckinUI();
+  updateSpinCostUI();
+  updateSpinButtonUI();
   document.getElementById('authModal').classList.remove('show');
   if(data.isAdmin) setTimeout(()=>window.openAdminPanel(),400);
 }
@@ -328,6 +344,165 @@ function renderUserArea(){
   } else area.innerHTML='';
 }
 
+function updateBalanceUI(){
+  const el = document.getElementById('userPoints');
+  if(el) el.textContent = (userDataCache.points||0).toLocaleString()+'đ';
+}
+
+function updateCheckinUI(){
+  const btn = document.getElementById('checkinBtn');
+  const status = document.getElementById('checkinStatus');
+  if(!btn) return;
+  const today = new Date().toDateString();
+  const lastDate = userDataCache.checkinDate || '';
+  const totalToday = userDataCache.checkinTotalToday || 0;
+  if(lastDate === today && totalToday >= MAX_DAILY_TOTAL){
+    btn.disabled = true;
+    btn.textContent = '✅ Đã đạt giới hạn hôm nay';
+    status.textContent = `Hôm nay đã nhận ${totalToday}đ / ${MAX_DAILY_TOTAL}đ`;
+  } else if(lastDate === today && totalToday > 0){
+    btn.disabled = false;
+    btn.textContent = `📅 ĐIỂM DANH (+${Math.min(DAILY_BONUS, MAX_DAILY_TOTAL-totalToday)}đ)`;
+    status.textContent = `Hôm nay đã nhận ${totalToday}đ / ${MAX_DAILY_TOTAL}đ`;
+  } else {
+    btn.disabled = false;
+    btn.textContent = `📅 ĐIỂM DANH (+${DAILY_BONUS}đ)`;
+    status.textContent = `Nhận +${DAILY_BONUS}đ mỗi ngày (tối đa ${MAX_DAILY_TOTAL}đ/ngày)`;
+  }
+}
+
+function updateSpinButtonUI(){
+  const btn = document.getElementById('spinBtn');
+  if(!btn) return;
+  if(!currentUser){ btn.disabled = false; btn.textContent = `🎰 QUAY NGAY (${spinCost}đ)`; return; }
+  if(wheelMode === 'sequence'){
+    const totalSpins = userDataCache.totalSpins || 0;
+    if(wheelSequence.length === 0 || totalSpins >= wheelSequence.length){
+      btn.disabled = true;
+      btn.textContent = '🔧 VÒNG QUAY ĐANG BẢO TRÌ';
+      return;
+    }
+  }
+  btn.disabled = false;
+  btn.textContent = `🎰 QUAY NGAY (${spinCost}đ)`;
+}
+
+window.doCheckin = async () => {
+  if(!currentUser) return window.notif('Đăng nhập trước!',true);
+  const today = new Date().toDateString();
+  const lastDate = userDataCache.checkinDate || '';
+  const totalToday = userDataCache.checkinTotalToday || 0;
+  if(lastDate === today && totalToday >= MAX_DAILY_TOTAL){
+    return window.notif('Hôm nay đã đạt giới hạn '+MAX_DAILY_TOTAL+'đ!',true);
+  }
+  const bonus = Math.min(DAILY_BONUS, MAX_DAILY_TOTAL - totalToday);
+  const newTotal = totalToday + bonus;
+  const newPoints = (userDataCache.points||0) + bonus;
+  await update(ref(db,'users/'+currentUser.key),{
+    points: newPoints,
+    checkinDate: today,
+    checkinTotalToday: newTotal,
+    lastCheckin: Date.now()
+  });
+  userDataCache.points = newPoints;
+  userDataCache.checkinDate = today;
+  userDataCache.checkinTotalToday = newTotal;
+  updateBalanceUI();
+  updateCheckinUI();
+  window.notif(`✅ +${bonus}đ! Tổng hôm nay: ${newTotal}/${MAX_DAILY_TOTAL}đ`);
+};
+
+function renderWheel(){
+  const wheel = document.getElementById('wheel');
+  if(!wheel) return;
+  const n = wheelPrizes.length;
+  const anglePer = 360 / n;
+  const colors = ['#00c853','#ffd700','#ef4444','#3b82f6','#a855f7','#f97316','#06b6d4','#ec4899'];
+  let bg = 'conic-gradient(';
+  wheelPrizes.forEach((p,i)=>{
+    const start = i*anglePer, end = (i+1)*anglePer;
+    bg += `${colors[i%colors.length]} ${start}deg ${end}deg${i<n-1?',':''}`;
+  });
+  bg += ')';
+  wheel.style.background = bg;
+  let labels = '';
+  wheelPrizes.forEach((p,i)=>{
+    const angle = i*anglePer + anglePer/2;
+    labels += `<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(${angle}deg) translate(0,-${wheel.offsetWidth/2.8}px);font-weight:800;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none">${p.label}</div>`;
+  });
+  wheel.innerHTML = labels;
+}
+
+window.spinWheel = async () => {
+  if(!currentUser) return window.notif('Đăng nhập trước!',true);
+  if(isSpinning) return;
+  if((userDataCache.points||0) < spinCost) return window.notif('Không đủ '+spinCost+'đ để quay!',true);
+  
+  let prize;
+  if(wheelMode === 'sequence'){
+    const totalSpins = userDataCache.totalSpins || 0;
+    if(wheelSequence.length === 0 || totalSpins >= wheelSequence.length){
+      return window.notif('🔧 VÒNG QUAY ĐANG BẢO TRÌ! Vui lòng quay lại sau.', true);
+    }
+    prize = wheelSequence[totalSpins];
+    if(!prize || typeof prize.value !== 'number'){
+      return window.notif('🔧 VÒNG QUAY ĐANG BẢO TRÌ! Vui lòng quay lại sau.', true);
+    }
+  } else {
+    const idx = Math.floor(Math.random() * wheelPrizes.length);
+    prize = wheelPrizes[idx];
+  }
+  
+  isSpinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  
+  const newPoints = (userDataCache.points||0) - spinCost;
+  await update(ref(db,'users/'+currentUser.key),{points:newPoints});
+  userDataCache.points = newPoints;
+  updateBalanceUI();
+  
+  const n = wheelPrizes.length;
+  let idx = wheelPrizes.findIndex(p => p.label === prize.label && p.value === prize.value);
+  if(idx === -1) idx = 0;
+  const anglePer = 360 / n;
+  const targetAngle = 360 * 5 + (360 - (idx * anglePer + anglePer/2));
+  
+  const wheel = document.getElementById('wheel');
+  wheel.style.transform = `rotate(${targetAngle}deg)`;
+  
+  setTimeout(async () => {
+    const finalPoints = (userDataCache.points||0) + prize.value;
+    const newTotalWon = (userDataCache.totalWon||0) + prize.value;
+    const newTotalSpins = (userDataCache.totalSpins||0) + 1;
+    const hist = userDataCache.history||[];
+    hist.push({prize:prize.label, value:prize.value, time:Date.now()});
+    if(hist.length > 100) hist.splice(0, hist.length-100);
+    
+    await update(ref(db,'users/'+currentUser.key),{
+      points: finalPoints,
+      totalWon: newTotalWon,
+      totalSpins: newTotalSpins,
+      history: hist
+    });
+    await push(ref(db,'spinHistory'),{
+      uid:currentUser.key, name:userDataCache.name,
+      prize:prize.label, value:prize.value, time:Date.now()
+    });
+    
+    userDataCache.points = finalPoints;
+    userDataCache.totalWon = newTotalWon;
+    userDataCache.totalSpins = newTotalSpins;
+    userDataCache.history = hist;
+    updateBalanceUI();
+    
+    window.notif(`🎉 Trúng ${prize.label}!`);
+    isSpinning = false;
+    updateSpinButtonUI();
+    
+    setTimeout(()=>{ wheel.style.transition='none'; wheel.style.transform='rotate(0deg)'; setTimeout(()=>wheel.style.transition='transform 4s cubic-bezier(.17,.67,.12,1)',50); }, 1500);
+  }, 4100);
+};
+
 window.openUserPanel = async () => {
   if(!currentUser) return;
   const snap = await get(ref(db,'users/'+currentUser.key));
@@ -340,187 +515,434 @@ window.openUserPanel = async () => {
 
 window.showTab = (t) => {
   currentTab = t;
-  ['Wallet','Cart','History','Deposits'].forEach(x=>document.getElementById('tab'+x).classList.toggle('active', x.toLowerCase()===t));
+  ['Withdraw','History','Withdrawals'].forEach(x=>document.getElementById('tab'+x).classList.toggle('active', x.toLowerCase()===t));
   renderPanel();
 };
 
 function renderPanel(){
   const c = document.getElementById('panelContent');
   const u = userDataCache;
-  document.getElementById('userBalance').textContent = (u.balance||0).toLocaleString()+'đ';
-  if(currentTab==='wallet'){
+  document.getElementById('userBalance').textContent = (u.points||0).toLocaleString()+'đ';
+  if(currentTab==='withdraw'){
     c.innerHTML = `
     <div class="deposit-box">
-      <h4 style="color:#ffd700;margin-bottom:12px;font-size:15px">💳 Nạp tiền</h4>
-      <div class="amount-grid">
-        <button onclick="setAmount(10000)">10.000đ</button>
-        <button onclick="setAmount(20000)">20.000đ</button>
-        <button onclick="setAmount(50000)">50.000đ</button>
-        <button onclick="setAmount(100000)">100.000đ</button>
-        <button onclick="setAmount(200000)">200.000đ</button>
-        <button onclick="setAmount(500000)">500.000đ</button>
-      </div>
-      <input type="number" id="depositAmount" placeholder="Hoặc nhập số tiền" min="2000">
-      <button class="btn" onclick="createDepositCode()">📝 Tạo mã nạp</button>
+      <h4 style="color:#ffd700;margin-bottom:12px;font-size:15px">💸 Rút điểm về tài khoản</h4>
+      <p style="font-size:12px;color:#9ca3af;margin-bottom:10px">Tối thiểu: ${MIN_WITHDRAW}đ</p>
+      <input type="number" id="withdrawAmount" placeholder="Số điểm muốn rút" min="${MIN_WITHDRAW}">
+      <input id="withdrawSTK" placeholder="Số tài khoản ngân hàng">
+      <input id="withdrawBank" placeholder="Tên ngân hàng (VD: MBBank)">
+      <input id="withdrawOwner" placeholder="Tên chủ tài khoản">
+      <button class="btn" onclick="createWithdraw()">📝 Gửi yêu cầu rút</button>
     </div>`;
-  } else if(currentTab==='cart'){
-    const cart = u.cart||[];
-    c.innerHTML = cart.length===0 ? '<div class="empty">🛒 Giỏ hàng trống</div>' : cart.map((id,idx)=>{
-      const p = allProductsCache[id] || {};
-      return `<div class="item-box"><h4>${p.name||'SP'}</h4><p>Giá: ${(p.price||0).toLocaleString()}đ</p><button class="btn btn-danger" style="padding:6px;font-size:12px;margin-top:5px" onclick="removeFromCart(${idx})">Xóa</button></div>`;
-    }).join('');
   } else if(currentTab==='history'){
     const h = u.history||[];
-    c.innerHTML = h.length===0 ? '<div class="empty">📜 Chưa có đơn</div>' : h.slice().reverse().map(x=>`<div class="item-box"><h4>${x.productName}</h4><p>Giá: ${x.price.toLocaleString()}đ</p><p style="color:#00c853;font-weight:600">🔑 Acc: <b>${x.accounts.join(', ')}</b></p><p style="font-size:11px;color:#6b7280">${new Date(x.time).toLocaleString('vi-VN')}</p></div>`).join('');
+    c.innerHTML = h.length===0 ? '<div class="empty">📜 Chưa có lượt quay</div>' : h.slice().reverse().map(x=>`<div class="item-box"><h4>🎁 ${x.prize}</h4><p>+${x.value}đ</p><p style="font-size:11px;color:#6b7280">${new Date(x.time).toLocaleString('vi-VN')}</p></div>`).join('');
   } else {
-    const d = u.deposits||[];
-    c.innerHTML = d.length===0 ? '<div class="empty">💳 Chưa có lần nạp</div>' : d.slice().reverse().map(x=>{
+    const w = u.withdrawals||[];
+    c.innerHTML = w.length===0 ? '<div class="empty">💳 Chưa có lần rút</div>' : w.slice().reverse().map(x=>{
       let cls='pending', st='⏳ Chờ duyệt';
       if(x.status==='approved'){cls='';st='✅ Đã duyệt'}
       if(x.status==='rejected'){cls='rejected';st='❌ Đã hủy'}
-      return `<div class="item-box ${cls}"><h4>${x.amount.toLocaleString()}đ</h4><p>${st}</p>${x.reason?`<p style="color:#ef4444;font-size:12px">Lý do: ${x.reason}</p>`:''}${x.status==='rejected'?`<p style="color:#ffd700;font-size:12px">Liên hệ admin: ${ADMIN_PHONE}</p>`:''}<p style="font-size:11px;color:#6b7280">${new Date(x.time).toLocaleString('vi-VN')}</p></div>`;
+      return `<div class="item-box ${cls}"><h4>${x.amount.toLocaleString()}đ</h4><p>${st}</p><p style="font-size:11px;color:#6b7280">${x.bank} - ${x.stk}</p>${x.reason?`<p style="color:#ef4444;font-size:12px">Lý do: ${x.reason}</p>`:''}<p style="font-size:11px;color:#6b7280">${new Date(x.time).toLocaleString('vi-VN')}</p></div>`;
     }).join('');
   }
 }
 
-window.setAmount = (a) => document.getElementById('depositAmount').value = a;
-
-window.createDepositCode = async () => {
-  const amt = parseInt(document.getElementById('depositAmount').value);
-  if(!amt||amt<2000) return window.notif('Tối thiểu 2.000đ',true);
-  const code = bankInfo.prefix + currentUser.key.slice(0,5).toUpperCase() + '-' + amt;
-  await push(ref(db,'deposits'),{uid:currentUser.key,name:userDataCache.name,amount:amt,code,status:'pending',time:Date.now()});
-  const deps = userDataCache.deposits||[];
-  deps.push({amount:amt,code,status:'pending',time:Date.now()});
-  await update(ref(db,'users/'+currentUser.key),{deposits:deps});
-  userDataCache.deposits = deps;
-  document.getElementById('depositModalContent').innerHTML = `
-    <h2>💳 Thông tin CK</h2>
-    <div class="deposit-box">
-      <p style="font-size:13px;color:#9ca3af">Số tiền:</p>
-      <div style="font-size:26px;color:#ffd700;font-weight:800;margin-bottom:12px">${amt.toLocaleString()}đ</div>
-      ${bankInfo.qr?`<img class="qr-img" src="${bankInfo.qr}">`:''}
-      <p style="font-size:13px;color:#9ca3af">Nội dung CK:</p>
-      <div class="code">${code}</div>
-      <p style="font-size:13px;color:#9ca3af;margin-top:10px">NH: <b style="color:#fff">${bankInfo.bank}</b></p>
-      <p style="font-size:13px;color:#9ca3af">STK: <b style="color:#fff">${bankInfo.stk}</b></p>
-      <p style="font-size:13px;color:#9ca3af">Chủ TK: <b style="color:#fff">${bankInfo.owner}</b></p>
-      <p style="font-size:12px;color:#ef4444;margin-top:12px">⚠️ Chuyển ĐÚNG số tiền và nội dung!</p>
-    </div>
-    <button class="btn" onclick="closeModal('depositModal')">✅ Đã chuyển khoản</button>`;
-  document.getElementById('depositModal').classList.add('show');
-  window.notif('Đã tạo mã nạp!');
-};
-
-window.removeFromCart = async (i) => {
-  const cart = userDataCache.cart||[];
-  cart.splice(i,1);
-  await update(ref(db,'users/'+currentUser.key),{cart});
-  userDataCache.cart = cart;
+window.createWithdraw = async () => {
+  const amt = parseInt(document.getElementById('withdrawAmount').value);
+  const stk = document.getElementById('withdrawSTK').value.trim();
+  const bank = document.getElementById('withdrawBank').value.trim();
+  const owner = document.getElementById('withdrawOwner').value.trim();
+  if(!amt || amt < MIN_WITHDRAW) return window.notif('Tối thiểu '+MIN_WITHDRAW+'đ',true);
+  if(!stk||!bank||!owner) return window.notif('Nhập đủ thông tin NH',true);
+  if((userDataCache.points||0) < amt) return window.notif('Không đủ điểm!',true);
+  
+  const newPoints = userDataCache.points - amt;
+  await update(ref(db,'users/'+currentUser.key),{points:newPoints});
+  await push(ref(db,'withdrawals'),{
+    uid:currentUser.key, name:userDataCache.name,
+    amount:amt, stk, bank, owner,
+    status:'pending', time:Date.now()
+  });
+  const wd = userDataCache.withdrawals||[];
+  wd.push({amount:amt, stk, bank, owner, status:'pending', time:Date.now()});
+  await update(ref(db,'users/'+currentUser.key),{withdrawals:wd});
+  userDataCache.points = newPoints;
+  userDataCache.withdrawals = wd;
+  updateBalanceUI();
   renderPanel();
+  window.notif('✅ Đã gửi yêu cầu rút!');
 };
-
-function renderProducts(){
-  const list = Object.entries(allProductsCache).map(([id,p])=>({id,...p})).reverse();
-  const el = document.getElementById('products');
-  if(!el) return;
-  if(list.length===0){ el.innerHTML='<div class="empty">Chưa có sản phẩm nào</div>'; return; }
-  el.innerHTML = '<div class="grid">'+list.map(p=>{
-    const stock = (p.accounts||[]).length;
-    const out = stock===0;
-    return `<div class="card" onclick="viewProduct('${p.id}')">
-      <div class="img-wrap">
-        ${p.image?`<img src="${p.image}">`:`<div class="icon-ph">${p.icon||'🎮'}</div>`}
-        ${out?'<div class="out-l">HẾT HÀNG</div>':`<div class="stock-l">${stock} ACC</div>`}
-      </div>
-      <div class="price-bar"><div class="price">${(p.price||0).toLocaleString()}đ</div></div>
-    </div>`;
-  }).join('')+'</div>';
-}
-
-window.setRankTab = (t) => { currentRankTab = t; renderRanking(); };
 
 function renderRanking(){
-  const el = document.getElementById('rankSection');
+  const el = document.getElementById('rankList');
   if(!el) return;
   const list = Object.entries(allUsersCache)
     .filter(([k])=>!k.startsWith('_admin'))
-    .map(([id,u])=>({id,name:u.name||'No name',val: currentRankTab==='deposit'?(u.totalDeposited||0):(u.totalPurchased||0)}))
+    .map(([id,u])=>({id,name:u.name||'No name',val:u.totalWon||0,spins:u.totalSpins||0}))
     .filter(u=>u.val>0)
     .sort((a,b)=>b.val-a.val).slice(0,10);
-  el.innerHTML = `
-    <div class="rank-section">
-      <div class="rank-header">
-        <h2>🏆 Bảng xếp hạng</h2>
-        <div class="rank-tabs">
-          <button onclick="setRankTab('deposit')" class="${currentRankTab==='deposit'?'active':''}">💰 Nạp</button>
-          <button onclick="setRankTab('purchase')" class="${currentRankTab==='purchase'?'active':''}">🛒 Mua</button>
-        </div>
-      </div>
-      ${list.length===0?'<div class="empty">Chưa có ai</div>':`<div class="rank-list">${list.map((u,i)=>{
-        const top = i<3?`top${i+1}`:'';
-        const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
-        const vTxt = currentRankTab==='deposit'?u.val.toLocaleString()+'đ':u.val+' acc';
-        return `<div class="rank-item ${top}">
-          <div class="rank-num">${medal}</div>
-          <div class="rank-avatar">${u.name.charAt(0).toUpperCase()}</div>
-          <div><div class="rank-name">${u.name}</div><div class="rank-amount">${currentRankTab==='deposit'?'💰':'🛒'} ${vTxt}</div></div>
-        </div>`;
-      }).join('')}</div>`}
-    </div>`;
+  el.innerHTML = list.length===0?'<div class="empty">Chưa có ai</div>':
+    list.map((u,i)=>{
+      const top = i<3?`top${i+1}`:'';
+      const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+      return `<div class="rank-item ${top}">
+        <div class="rank-num">${medal}</div>
+        <div style="flex:1"><div class="rank-name">${u.name}</div><div class="rank-amount">💰 ${u.val.toLocaleString()}đ (${u.spins} lượt)</div></div>
+      </div>`;
+    }).join('');
 }
 
-window.viewProduct = async (id) => {
-  const snap = await get(ref(db,'products/'+id));
-  const p = snap.val();
-  if(!p) return;
-  const stock = (p.accounts||[]).length;
-  const out = stock===0;
-  document.getElementById('productModalContent').innerHTML = `
-    <h2>${p.name}</h2>
-    ${p.image?`<img class="detail-img" src="${p.image}">`:`<div class="icon-ph" style="border-radius:12px;margin-bottom:14px;aspect-ratio:1/1;font-size:80px">${p.icon||'🎮'}</div>`}
-    <div style="font-size:24px;color:#ffd700;font-weight:800;margin-bottom:12px">${(p.price||0).toLocaleString()}đ</div>
-    <div class="detail-desc">${p.description||'Không có mô tả'}</div>
-    <p style="color:#9ca3af;font-size:13px;margin-bottom:16px">${out?'<b style="color:#ef4444">❌ Hết hàng</b>':`Còn lại: <b style="color:#00c853">${stock}</b> acc`}</p>
-    <button class="btn" onclick="buyNow('${id}')" ${out?'disabled style="opacity:.5"':''}>💰 Mua ngay</button>
-    <button class="btn btn-secondary" onclick="addToCart('${id}')" ${out?'disabled style="opacity:.5"':''}>🛒 Thêm vào giỏ</button>
-    <button class="btn btn-secondary" onclick="closeModal('productModal')">Đóng</button>`;
-  document.getElementById('productModal').classList.add('show');
+window.openAdminPanel = () => {
+  document.getElementById('adminModal').classList.add('show');
+  showAdminTab('wheel');
 };
 
-window.addToCart = async (id) => {
-  if(!currentUser) return window.notif('Đăng nhập trước!',true);
-  const cart = userDataCache.cart||[];
-  if(cart.includes(id)) return window.notif('Đã có trong giỏ',true);
-  cart.push(id);
-  await update(ref(db,'users/'+currentUser.key),{cart});
-  userDataCache.cart = cart;
-  window.notif('Đã thêm vào giỏ');
+window.showAdminTab = (t) => {
+  currentAdminTab = t;
+  const map = {wheel:'atabWheel',users:'atabUsers',withdrawals:'atabWithdrawals',history:'atabHistory',settings:'atabSettings'};
+  Object.keys(map).forEach(k=>{
+    const el = document.getElementById(map[k]);
+    if(el) el.classList.toggle('active', k===t);
+  });
+  renderAdminPanel();
 };
 
-window.buyNow = async (id) => {
-  if(!currentUser) return window.notif('Đăng nhập trước!',true);
-  const snap = await get(ref(db,'products/'+id));
-  const p = snap.val();
+async function renderAdminPanel(){
+  const c = document.getElementById('adminContent');
+  if(!c) return;
+  
+  if(currentAdminTab==='wheel'){
+    c.innerHTML = `
+      <p style="color:#ffd700;font-weight:700;margin-bottom:10px">🎡 Cấu hình vòng quay</p>
+      
+      <!-- GIÁ MỖI LƯỢT -->
+      <div class="deposit-box" style="border-color:#ef4444;margin-bottom:14px">
+        <p style="font-size:13px;color:#ef4444;font-weight:700;margin-bottom:8px">🎫 Giá mỗi lượt quay (điểm)</p>
+        <div style="display:flex;gap:8px">
+          <input id="spinCostInput" type="number" value="${spinCost}" placeholder="VD: 5" min="1" style="flex:1;margin-bottom:0">
+          <button class="btn" style="flex:1;margin-top:0;background:linear-gradient(135deg,#ef4444,#dc2626)" onclick="saveSpinCost()">💾 Lưu giá</button>
+        </div>
+        <p style="font-size:11px;color:#9ca3af;margin-top:8px">Hiện tại: <b style="color:#ffd700">${spinCost}đ/lượt</b></p>
+      </div>
+      
+      <!-- CHẾ ĐỘ -->
+      <div class="deposit-box" style="margin-bottom:14px">
+        <p style="font-size:13px;color:#ffd700;font-weight:700;margin-bottom:8px">⚙️ Chế độ quay</p>
+        <div style="display:flex;gap:8px">
+          <button class="btn ${wheelMode==='random'?'':'btn-secondary'}" style="flex:1" onclick="setWheelMode('random')">🎲 Random</button>
+          <button class="btn ${wheelMode==='sequence'?'':'btn-secondary'}" style="flex:1" onclick="setWheelMode('sequence')">📋 Kịch bản</button>
+        </div>
+        <p style="font-size:11px;color:#9ca3af;margin-top:8px">
+          ${wheelMode==='random'?'Người chơi quay ngẫu nhiên':'Người chơi quay đúng thứ tự admin đã set, hết thì BẢO TRÌ'}
+        </p>
+      </div>
+      
+      <p style="color:#ffd700;font-weight:700;margin-bottom:8px">🎯 Các giải trên vòng</p>
+      <div id="prizeList">
+        ${wheelPrizes.map((p,i)=>`
+          <div class="prize-item">
+            <span style="flex:1">${i+1}. ${p.label} (${p.value}đ)</span>
+            <div style="display:flex;gap:4px">
+              <button onclick="movePrizeUp(${i})" style="background:#3b82f6" ${i===0?'disabled':''}>⬆️</button>
+              <button onclick="movePrizeDown(${i})" style="background:#3b82f6" ${i===wheelPrizes.length-1?'disabled':''}>⬇️</button>
+              <button onclick="removePrize(${i})">🗑</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="deposit-box" style="margin-top:10px">
+        <p style="font-size:13px;color:#9ca3af;margin-bottom:8px">➕ Thêm giải vào vòng</p>
+        <input id="prizeLabel" placeholder="Tên hiển thị (VD: 10đ)">
+        <input id="prizeValue" type="number" placeholder="Giá trị điểm (VD: 10)">
+        <button class="btn" onclick="addPrize()">➕ Thêm</button>
+      </div>
+      
+      ${wheelMode==='sequence' ? `
+      <div class="deposit-box" style="margin-top:14px;border-color:#ffd700">
+        <p style="color:#ffd700;font-weight:700;margin-bottom:8px">📋 Kịch bản quay (thứ tự cố định)</p>
+        <p style="font-size:11px;color:#9ca3af;margin-bottom:10px">Lượt 1 → giải 1, lượt 2 → giải 2... Hết → BẢO TRÌ (chờ admin gửi thêm)</p>
+        <div id="seqList">
+          ${wheelSequence.length===0?'<div class="empty" style="padding:20px">Chưa có kịch bản</div>':wheelSequence.map((s,i)=>`
+            <div class="prize-item" style="border-left-color:#3b82f6">
+              <span style="flex:1;color:#93c5fd">Lượt ${i+1}: ${s.label} (${s.value}đ)</span>
+              <div style="display:flex;gap:4px">
+                <button onclick="moveSeqUp(${i})" style="background:#3b82f6" ${i===0?'disabled':''}>⬆️</button>
+                <button onclick="moveSeqDown(${i})" style="background:#3b82f6" ${i===wheelSequence.length-1?'disabled':''}>⬇️</button>
+                <button onclick="removeSeq(${i})">🗑</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <p style="font-size:13px;color:#9ca3af;margin:12px 0 8px">➕ Thêm lượt vào kịch bản</p>
+        <select id="seqPrizeSelect" style="width:100%;padding:12px;background:#0a0e17;border:1.5px solid #1f2937;border-radius:10px;color:#fff;margin-bottom:10px">
+          ${wheelPrizes.map((p,i)=>`<option value="${i}">${p.label} (${p.value}đ)</option>`).join('')}
+        </select>
+        <button class="btn" onclick="addSeq()">➕ Thêm lượt</button>
+        <button class="btn btn-secondary" style="margin-top:8px" onclick="appendSeqBatch()">📤 Gửi thêm 5 lượt (chọn nhanh)</button>
+      </div>
+      ` : ''}
+      
+      <button class="btn btn-gold" style="margin-top:14px" onclick="saveWheel()">💾 LƯU TẤT CẢ</button>
+    `;
+  } else if(currentAdminTab==='users'){
+    const list = Object.entries(allUsersCache).filter(([k])=>!k.startsWith('_admin')).map(([id,u])=>({id,...u}));
+    c.innerHTML = `
+      <input class="search-box" id="userSearch" placeholder="🔍 Tìm user..." oninput="filterUsers()">
+      <div id="userList">
+      ${list.length===0?'<div class="empty">Chưa có user</div>':list.map(u=>`
+        <div class="user-row" data-name="${(u.name||'').toLowerCase()}">
+          <h4>${u.name||'No name'}</h4>
+          <p style="color:#ffd700">Điểm: ${(u.points||0).toLocaleString()}đ</p>
+          <p style="color:#00c853">Tổng thắng: ${(u.totalWon||0).toLocaleString()}đ</p>
+          <p style="color:#00c853">Số lượt quay: ${u.totalSpins||0}</p>
+          <p style="display:none;color:#ef4444" id="pw_${u.id}">🔑 MK: <b>${u.pass||'?'}</b></p>
+          <div class="actions">
+            <button class="btn-eye" onclick="togglePw('${u.id}')">👁️ MK</button>
+            <button class="btn-plus" onclick="customChangeBalance('${u.id}')">± Điểm</button>
+            <button class="btn-minus" onclick="resetUserSpins('${u.id}','${u.name}')">🔄 Reset</button>
+            <button class="btn-minus" onclick="deleteUser('${u.id}','${u.name}')">🗑 Xóa</button>
+          </div>
+        </div>`).join('')}
+      </div>`;
+  } else if(currentAdminTab==='withdrawals'){
+    const snap = await get(ref(db,'withdrawals'));
+    const data = snap.val()||{};
+    const list = Object.entries(data).map(([id,d])=>({id,...d})).filter(d=>d.status==='pending').reverse();
+    c.innerHTML = list.length===0?'<div class="empty">Không có yêu cầu rút</div>':list.map(d=>`
+      <div class="item-box pending">
+        <h4>👤 ${d.name}</h4>
+        <p>Số tiền: <b style="color:#ffd700">${(d.amount||0).toLocaleString()}đ</b></p>
+        <p>NH: <b>${d.bank}</b> - STK: <b>${d.stk}</b></p>
+        <p>Chủ TK: <b>${d.owner}</b></p>
+        <p style="font-size:11px;color:#6b7280">${new Date(d.time).toLocaleString('vi-VN')}</p>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn" style="padding:8px;font-size:12px;flex:1" onclick="approveWithdraw('${d.id}')">✅ Đã chuyển</button>
+          <button class="btn btn-danger" style="padding:8px;font-size:12px;flex:1" onclick="rejectWithdrawUI('${d.id}')">❌ Từ chối</button>
+        </div>
+      </div>`).join('');
+  } else if(currentAdminTab==='history'){
+    const snap = await get(ref(db,'spinHistory'));
+    const data = snap.val()||{};
+    const list = Object.entries(data).map(([id,h])=>({id,...h})).reverse().slice(0,100);
+    c.innerHTML = `
+      <div style="display:flex;gap:6px;margin-bottom:12px">
+        <button class="btn" style="flex:1;padding:10px;font-size:13px" onclick="renderAdminPanel()">🔄 Làm mới</button>
+        <button class="btn btn-danger" style="flex:1;padding:10px;font-size:13px" onclick="resetSpinHistory()">🗑 Reset</button>
+      </div>
+      ${list.length===0?'<div class="empty">Chưa có lượt quay</div>':list.map(h=>`
+        <div class="history-row">
+          <h4>🎁 ${h.prize}</h4>
+          <p>👤 ${h.name}</p>
+          <p>💰 +${h.value}đ</p>
+          <p style="font-size:11px;color:#6b7280">${new Date(h.time).toLocaleString('vi-VN')}</p>
+        </div>`).join('')}`;
+  } else if(currentAdminTab==='settings'){
+    const b = bankInfo;
+    c.innerHTML = `
+      <p style="color:#ffd700;margin-bottom:12px;font-weight:700">🖼️ Logo Shop</p>
+      ${shopLogo?`<img src="${shopLogo}" style="max-width:100%;max-height:100px;border-radius:10px;margin-bottom:10px">`:'<p style="font-size:12px;color:#6b7280;margin-bottom:10px">Chưa có</p>'}
+      <div class="upload-btn" style="background:#0a0e17;color:#e8eaed;padding:12px;border-radius:10px;text-align:center;cursor:pointer;margin-bottom:12px;font-size:14px;border:2px dashed #00c853;font-weight:600" onclick="document.getElementById('logoFile').click()">📷 Chọn logo</div>
+      <input type="file" id="logoFile" accept="image/*" style="display:none" onchange="uploadLogo(this)">
+      <div id="logoStatus" style="text-align:center;color:#ffd700;font-size:13px;margin-bottom:10px"></div>
+      <button class="btn btn-secondary" onclick="resetLogo()" style="margin-bottom:22px">🔄 Reset logo</button>
+      <p style="color:#ffd700;margin-bottom:12px;font-weight:700">💳 Thông tin ngân hàng admin (nhận rút)</p>
+      <input id="setBank" placeholder="Tên NH" value="${b.bank||''}">
+      <input id="setStk" placeholder="Số TK admin" value="${b.stk||''}">
+      <input id="setOwner" placeholder="Chủ TK" value="${b.owner||''}">
+      <button class="btn" onclick="saveBankInfo()">💾 Lưu</button>`;
+  }
+}
+
+window.saveSpinCost = async () => {
+  const val = parseInt(document.getElementById('spinCostInput').value);
+  if(!val || val < 1) return window.notif('Giá phải >= 1đ', true);
+  spinCost = val;
+  await set(ref(db,'settings/wheel'),{
+    prizes: wheelPrizes,
+    sequence: wheelSequence,
+    mode: wheelMode,
+    spinCost: spinCost
+  });
+  updateSpinCostUI();
+  updateSpinButtonUI();
+  window.notif('✅ Đã lưu giá '+spinCost+'đ/lượt!');
+  renderAdminPanel();
+};
+
+window.setWheelMode = (m) => { wheelMode = m; renderAdminPanel(); };
+
+window.movePrizeUp = (i) => {
+  if(i <= 0) return;
+  [wheelPrizes[i-1], wheelPrizes[i]] = [wheelPrizes[i], wheelPrizes[i-1]];
+  renderAdminPanel();
+  renderWheel();
+};
+
+window.movePrizeDown = (i) => {
+  if(i >= wheelPrizes.length - 1) return;
+  [wheelPrizes[i+1], wheelPrizes[i]] = [wheelPrizes[i], wheelPrizes[i+1]];
+  renderAdminPanel();
+  renderWheel();
+};
+
+window.addPrize = () => {
+  const label = document.getElementById('prizeLabel').value.trim();
+  const value = parseInt(document.getElementById('prizeValue').value);
+  if(!label || !value || value <= 0) return window.notif('Nhập đủ thông tin',true);
+  wheelPrizes.push({label, value});
+  document.getElementById('prizeLabel').value='';
+  document.getElementById('prizeValue').value='';
+  renderAdminPanel();
+  renderWheel();
+};
+
+window.removePrize = (i) => {
+  if(wheelPrizes.length <= 2) return window.notif('Cần ít nhất 2 giải',true);
+  wheelPrizes.splice(i,1);
+  renderAdminPanel();
+  renderWheel();
+};
+
+window.moveSeqUp = (i) => {
+  if(i <= 0) return;
+  [wheelSequence[i-1], wheelSequence[i]] = [wheelSequence[i], wheelSequence[i-1]];
+  renderAdminPanel();
+};
+
+window.moveSeqDown = (i) => {
+  if(i >= wheelSequence.length - 1) return;
+  [wheelSequence[i+1], wheelSequence[i]] = [wheelSequence[i], wheelSequence[i+1]];
+  renderAdminPanel();
+};
+
+window.addSeq = () => {
+  const sel = document.getElementById('seqPrizeSelect');
+  if(!sel) return;
+  const idx = parseInt(sel.value);
+  const p = wheelPrizes[idx];
   if(!p) return;
-  const stock = (p.accounts||[]).length;
-  if(stock===0) return window.notif('Hết hàng!',true);
-  if((userDataCache.balance||0)<p.price) return window.notif('Số dư không đủ!',true);
-  if(!confirm(`Mua "${p.name}" giá ${p.price.toLocaleString()}đ?`)) return;
-  const accTaken = p.accounts[0];
-  const newAccs = p.accounts.slice(1);
-  await update(ref(db,'products/'+id),{accounts:newAccs});
-  const newBal = userDataCache.balance - p.price;
-  const hist = userDataCache.history||[];
-  hist.push({productName:p.name,price:p.price,accounts:[accTaken],time:Date.now()});
-  const newPurch = (userDataCache.totalPurchased||0)+1;
-  await update(ref(db,'users/'+currentUser.key),{balance:newBal,history:hist,totalPurchased:newPurch});
-  userDataCache.balance = newBal;
-  userDataCache.history = hist;
-  userDataCache.totalPurchased = newPurch;
-  await push(ref(db,'salesHistory'),{buyer:currentUser.name,buyerKey:currentUser.key,productName:p.name,price:p.price,acc:accTaken,time:Date.now()});
-  alert(`✅ Mua thành công!\n\n🔑 Acc:\n${accTaken}\n\n💵 Số dư: ${newBal.toLocaleString()}đ`);
-  closeModal('productModal');
+  wheelSequence.push({label:p.label, value:p.value});
+  renderAdminPanel();
+};
+
+window.appendSeqBatch = () => {
+  const sel = document.getElementById('seqPrizeSelect');
+  if(!sel) return window.notif('Chọn giải trước', true);
+  const idx = parseInt(sel.value);
+  const p = wheelPrizes[idx];
+  if(!p) return;
+  for(let i=0;i<5;i++) wheelSequence.push({label:p.label, value:p.value});
+  renderAdminPanel();
+  window.notif('Đã thêm 5 lượt (chưa lưu, bấm 💾 để lưu)');
+};
+
+window.removeSeq = (i) => {
+  wheelSequence.splice(i,1);
+  renderAdminPanel();
+};
+
+window.saveWheel = async () => {
+  await set(ref(db,'settings/wheel'),{
+    prizes: wheelPrizes,
+    sequence: wheelSequence,
+    mode: wheelMode,
+    spinCost: spinCost
+  });
+  window.notif('✅ Đã lưu cấu hình!');
+};
+
+window.filterUsers = () => {
+  const q = document.getElementById('userSearch').value.toLowerCase();
+  document.querySelectorAll('#userList .user-row').forEach(el=>{
+    el.style.display = el.dataset.name.includes(q)?'':'none';
+  });
+};
+
+window.togglePw = (id) => {
+  const el = document.getElementById('pw_'+id);
+  if(el) el.style.display = el.style.display==='none'?'block':'none';
+};
+
+window.customChangeBalance = async (uid) => {
+  const amt = parseInt(prompt('Nhập số điểm (âm để trừ):'));
+  if(!amt) return;
+  const snap = await get(ref(db,'users/'+uid));
+  const u = snap.val(); if(!u) return;
+  const nb = Math.max(0,(u.points||0)+amt);
+  await update(ref(db,'users/'+uid),{points:nb});
+  window.notif(`${amt>0?'+':''}${amt}đ`);
+};
+
+window.resetUserSpins = async (uid,name) => {
+  if(!confirm(`Reset lượt quay của "${name}" về 0? (Điểm giữ nguyên)`)) return;
+  await update(ref(db,'users/'+uid),{totalSpins:0});
+  window.notif('Đã reset lượt quay!');
+};
+
+window.deleteUser = async (uid,name) => {
+  if(!confirm(`Xóa user "${name}"?`)) return;
+  await remove(ref(db,'users/'+uid));
+  window.notif('Đã xóa user');
+};
+
+window.approveWithdraw = async (id) => {
+  const snap = await get(ref(db,'withdrawals/'+id));
+  const d = snap.val(); if(!d) return;
+  await update(ref(db,'withdrawals/'+id),{status:'approved',approvedAt:Date.now()});
+  if(d.uid){
+    const uSnap = await get(ref(db,'users/'+d.uid));
+    const u = uSnap.val();
+    if(u && u.withdrawals){
+      for(let i=0;i<u.withdrawals.length;i++){
+        if(u.withdrawals[i].time===d.time){
+          u.withdrawals[i].status='approved';
+          break;
+        }
+      }
+      await update(ref(db,'users/'+d.uid),{withdrawals:u.withdrawals});
+    }
+  }
+  window.notif('✅ Đã duyệt!');
+  renderAdminPanel();
+};
+
+window.rejectWithdrawUI = (id) => {
+  const reason = prompt('Lý do từ chối:','Thông tin không hợp lệ');
+  if(reason===null) return;
+  rejectWithdraw(id, reason);
+};
+
+window.rejectWithdraw = async (id,reason) => {
+  const snap = await get(ref(db,'withdrawals/'+id));
+  const d = snap.val(); if(!d) return;
+  await update(ref(db,'withdrawals/'+id),{status:'rejected',reason,rejectedAt:Date.now()});
+  if(d.uid){
+    const uSnap = await get(ref(db,'users/'+d.uid));
+    const u = uSnap.val();
+    if(u){
+      await update(ref(db,'users/'+d.uid),{points:(u.points||0)+d.amount});
+      if(u.withdrawals){
+        for(let i=0;i<u.withdrawals.length;i++){
+          if(u.withdrawals[i].time===d.time){
+            u.withdrawals[i].status='rejected';
+            u.withdrawals[i].reason=reason;
+            break;
+          }
+        }
+        await update(ref(db,'users/'+d.uid),{withdrawals:u.withdrawals});
+      }
+    }
+  }
+  window.notif('Đã từ chối + hoàn điểm!');
+  renderAdminPanel();
+};
+
+window.resetSpinHistory = async () => {
+  if(!confirm('Xóa TẤT CẢ lịch sử quay?')) return;
+  await remove(ref(db,'spinHistory'));
+  window.notif('Đã reset');
+  renderAdminPanel();
 };
 
 async function uploadToImgBB(file){
@@ -531,18 +953,6 @@ async function uploadToImgBB(file){
   if(d.success) return d.data.url;
   throw new Error(d.error?.message||'Lỗi');
 }
-
-window.uploadImage = async (inp) => {
-  const f = inp.files[0]; if(!f) return;
-  document.getElementById('uploadStatus').textContent = '⏳ Đang tải...';
-  try {
-    const url = await uploadToImgBB(f);
-    document.getElementById('pImage').value = url;
-    const pv = document.getElementById('imgPreview');
-    pv.src = url; pv.style.display='block';
-    document.getElementById('uploadStatus').textContent = '✅ Xong!';
-  } catch(e){ document.getElementById('uploadStatus').textContent = '❌ '+e.message; }
-};
 
 window.uploadLogo = async (inp) => {
   const f = inp.files[0]; if(!f) return;
@@ -564,419 +974,19 @@ window.resetLogo = async () => {
   renderAdminPanel();
 };
 
-window.uploadQR = async (inp) => {
-  const f = inp.files[0]; if(!f) return;
-  document.getElementById('qrStatus').textContent = '⏳ Đang tải...';
-  try {
-    const url = await uploadToImgBB(f);
-    await update(ref(db,'settings/bank'),{qr:url});
-    bankInfo.qr = url;
-    document.getElementById('qrStatus').textContent = '✅ Đã cập nhật!';
-    renderAdminPanel();
-  } catch(e){ document.getElementById('qrStatus').textContent = '❌ '+e.message; }
-};
-
-window.removeQR = async () => {
-  if(!confirm('Xóa QR?')) return;
-  await update(ref(db,'settings/bank'),{qr:''});
-  bankInfo.qr='';
-  window.notif('Đã xóa');
-  renderAdminPanel();
-};
-
-window.openAdminPanel = () => {
-  document.getElementById('adminModal').classList.add('show');
-  showAdminTab('add');
-};
-
-window.showAdminTab = (t) => {
-  currentAdminTab = t;
-  const map = {add:'atabAdd',products:'atabProducts',users:'atabUsers',deposits:'atabDeposits',adminDeposit:'atabAdminDeposit',history:'atabHistory',rankManage:'atabRankManage',settings:'atabSettings'};
-  Object.keys(map).forEach(k=>{
-    const el = document.getElementById(map[k]);
-    if(el) el.classList.toggle('active', k===t);
-  });
-  renderAdminPanel();
-};
-
-async function renderAdminPanel(){
-  const c = document.getElementById('adminContent');
-  if(!c) return;
-  
-  if(currentAdminTab==='add'){
-    tempNewProductAccs = [];
-    c.innerHTML = `
-      <input id="pName" placeholder="Tên acc">
-      <div class="upload-btn" onclick="document.getElementById('pFile').click()">📷 Chọn ảnh</div>
-      <input type="file" id="pFile" accept="image/*" style="display:none" onchange="uploadImage(this)">
-      <div class="loading" id="uploadStatus"></div>
-      <img class="img-preview" id="imgPreview">
-      <input id="pImage" placeholder="Hoặc dán link ảnh">
-      <input id="pIcon" placeholder="Hoặc icon emoji">
-      <input id="pPrice" type="number" placeholder="Giá (VNĐ)">
-      <textarea id="pDesc" placeholder="Mô tả"></textarea>
-      <p style="color:#ffd700;font-weight:700;margin:8px 0">➕ Acc FF:</p>
-      <div id="accListBox" class="acc-list"><div class="acc-empty">Chưa có</div></div>
-      <input id="singleAccInput" placeholder="Nhập acc: user|pass">
-      <button class="btn btn-secondary" onclick="addSingleAccNew()" style="margin-bottom:12px">➕ Thêm acc</button>
-      <button class="btn" onclick="addProduct()">💾 Tạo SP</button>`;
-  } else if(currentAdminTab==='products'){
-    const list = Object.entries(allProductsCache).map(([id,p])=>({id,...p}));
-    c.innerHTML = list.length===0?'<div class="empty">Chưa có SP</div>':list.map(p=>{
-      const stock = (p.accounts||[]).length;
-      return `<div class="item-box">
-        <h4>${p.name} ${stock===0?'<span style="color:#ef4444">(Hết)</span>':''}</h4>
-        <p>Giá: ${(p.price||0).toLocaleString()}đ | Còn: <b style="color:${stock>0?'#00c853':'#ef4444'}">${stock} acc</b></p>
-        <div style="display:flex;gap:6px;margin-top:8px">
-          <button class="btn" style="padding:7px;font-size:12px;flex:1" onclick="openAddAcc('${p.id}','${p.name}')">➕ Thêm acc</button>
-          <button class="btn btn-danger" style="padding:7px;font-size:12px;flex:1" onclick="deleteProduct('${p.id}')">🗑 Xóa</button>
-        </div>
-      </div>`;
-    }).join('');
-  } else if(currentAdminTab==='users'){
-    // --- ĐÃ SỬA YÊU CẦU 1: BỎ NÚT +1K VÀ -1K ---
-    const list = Object.entries(allUsersCache).filter(([k])=>!k.startsWith('_admin')).map(([id,u])=>({id,...u}));
-    c.innerHTML = `
-      <input class="search-box" id="userSearch" placeholder="🔍 Tìm user..." oninput="filterUsers()">
-      <div id="userList">
-      ${list.length===0?'<div class="empty">Chưa có user</div>':list.map(u=>`
-        <div class="user-row" data-name="${(u.name||'').toLowerCase()}">
-          <h4>${u.name||'No name'}</h4>
-          <p style="color:#ffd700">Số dư: ${(u.balance||0).toLocaleString()}đ</p>
-          <p style="color:#00c853">Tổng nạp: ${(u.totalDeposited||0).toLocaleString()}đ</p>
-          <p style="color:#00c853">Đã mua: ${u.totalPurchased||0} acc</p>
-          <p style="display:none;color:#ef4444" id="pw_${u.id}">🔑 MK: <b>${u.pass||'?'}</b></p>
-          <div class="actions">
-            <button class="btn-eye" onclick="togglePw('${u.id}')">👁️ MK</button>
-            <button class="btn-plus" onclick="customChangeBalance('${u.id}')">± Tùy</button>
-            <button class="btn-minus" onclick="deleteUser('${u.id}','${u.name}')">🗑 Xóa</button>
-          </div>
-        </div>`).join('')}
-      </div>`;
-  } else if(currentAdminTab==='deposits'){
-    const snap = await get(ref(db,'deposits'));
-    const data = snap.val()||{};
-    const list = Object.entries(data).map(([id,d])=>({id,...d})).filter(d=>d.status==='pending').reverse();
-    c.innerHTML = list.length===0?'<div class="empty">Không có đơn chờ</div>':list.map(d=>`
-      <div class="item-box pending">
-        <h4>👤 ${d.name}</h4>
-        <p>Số tiền: <b style="color:#ffd700">${(d.amount||0).toLocaleString()}đ</b></p>
-        <p style="font-size:11px;color:#6b7280">Mã: ${d.code||'N/A'}</p>
-        <p style="font-size:11px;color:#6b7280">${new Date(d.time).toLocaleString('vi-VN')}</p>
-        <div style="display:flex;gap:6px;margin-top:8px">
-          <button class="btn" style="padding:8px;font-size:12px;flex:1" onclick="approveDeposit('${d.id}','${d.uid}',${d.amount})">✅ Duyệt</button>
-          <button class="btn btn-danger" style="padding:8px;font-size:12px;flex:1" onclick="rejectDepositUI('${d.id}')">❌ Hủy</button>
-        </div>
-      </div>`).join('');
-  } else if(currentAdminTab==='adminDeposit'){
-    const u = allUsersCache['_admin_']||{};
-    c.innerHTML = `
-      <div class="balance"><div class="label">Số dư Admin</div><div class="num">${(u.balance||0).toLocaleString()}đ</div></div>
-      <div class="deposit-box">
-        <h4 style="color:#ffd700;margin-bottom:12px;font-size:15px">💰 Nạp tiền vào ví Admin</h4>
-        <input type="number" id="adminDepositAmount" placeholder="Nhập số tiền" min="2000">
-        <button class="btn" onclick="adminDepositSelf()">➕ Cộng vào ví</button>
-      </div>`;
-  } else if(currentAdminTab==='history'){
-    const snap = await get(ref(db,'salesHistory'));
-    const data = snap.val()||{};
-    const list = Object.entries(data).map(([id,h])=>({id,...h})).reverse().slice(0,100);
-    c.innerHTML = `
-      <div style="display:flex;gap:6px;margin-bottom:12px">
-        <button class="btn" style="flex:1;padding:10px;font-size:13px" onclick="renderAdminPanel()">🔄 Kiểm tra đơn mới</button>
-        <button class="btn btn-danger" style="flex:1;padding:10px;font-size:13px" onclick="resetSalesHistory()">🗑 Reset tất cả</button>
-      </div>
-      ${list.length===0?'<div class="empty">Chưa có đơn</div>':list.map(h=>`
-        <div class="history-row">
-          <h4>🛒 ${h.productName}</h4>
-          <p>👤 Người mua: <b style="color:#00c853">${h.buyer}</b></p>
-          <p>💰 Giá: ${(h.price||0).toLocaleString()}đ</p>
-          <p>🔑 Acc: <span class="acc">${h.acc}</span></p>
-          <p style="font-size:11px;color:#6b7280">${new Date(h.time).toLocaleString('vi-VN')}</p>
-        </div>`).join('')}`;
-  } else if(currentAdminTab==='rankManage'){
-    // --- ĐÃ SỬA YÊU CẦU 2: CHỈ HIỆN USER CÓ TRÊN BẢNG XẾP HẠNG ---
-    c.innerHTML = `
-      <p style="color:#ffd700;font-weight:700;margin-bottom:10px">🏆 Quản lý xếp hạng</p>
-      <div class="deposit-box">
-        <p style="font-size:13px;color:#9ca3af;margin-bottom:10px">➕ Thêm user vào bảng thủ công</p>
-        <input id="rankManualName" placeholder="Tên user">
-        <input id="rankManualAmount" type="number" placeholder="Số tiền / số acc">
-        <select id="rankManualType" style="width:100%;padding:12px;background:#0a0e17;border:1.5px solid #1f2937;border-radius:10px;color:#fff;margin-bottom:10px">
-          <option value="deposit">💰 Bảng nạp tiền</option>
-          <option value="purchase">🛒 Bảng mua acc</option>
-        </select>
-        <button class="btn" onclick="addManualRank()">➕ Thêm</button>
-      </div>
-      <div class="deposit-box">
-        <p style="font-size:13px;color:#9ca3af;margin-bottom:10px">🔄 Reset bảng (số dư KHÔNG bị ảnh hưởng)</p>
-        <button class="btn btn-danger" onclick="resetRankAll()">🗑 Reset TẤT CẢ</button>
-      </div>
-      <p style="color:#ffd700;font-weight:700;margin:14px 0 10px">🗑 Xóa user khỏi bảng</p>
-      <div>
-        ${(() => {
-          // Lọc ra chỉ những user đang thực sự có trên bảng xếp hạng (có nạp hoặc mua > 0)
-          const rankedUsers = Object.entries(allUsersCache)
-            .filter(([k, u]) => !k.startsWith('_admin') && ((u.totalDeposited || 0) > 0 || (u.totalPurchased || 0) > 0));
-          
-          if (rankedUsers.length === 0) {
-            return '<div class="empty" style="padding:20px">Không có user nào trên bảng xếp hạng</div>';
-          }
-          
-          return rankedUsers.map(([id, u]) => `
-            <div class="user-row">
-              <h4>${u.name}</h4>
-              <p>Nạp: ${(u.totalDeposited||0).toLocaleString()}đ | Mua: ${u.totalPurchased||0} acc</p>
-              <div class="actions">
-                <button class="btn-minus" onclick="removeFromRank('${id}')">🗑 Xóa khỏi bảng</button>
-              </div>
-            </div>`).join('');
-        })()}
-      </div>`;
-  } else if(currentAdminTab==='settings'){
-    const b = bankInfo;
-    c.innerHTML = `
-      <p style="color:#ffd700;margin-bottom:12px;font-weight:700">🖼️ Logo Shop</p>
-      ${shopLogo?`<img src="${shopLogo}" style="max-width:100%;max-height:100px;border-radius:10px;margin-bottom:10px">`:'<p style="font-size:12px;color:#6b7280;margin-bottom:10px">Chưa có</p>'}
-      <div class="upload-btn" onclick="document.getElementById('logoFile').click()">📷 Chọn logo</div>
-      <input type="file" id="logoFile" accept="image/*" style="display:none" onchange="uploadLogo(this)">
-      <div class="loading" id="logoStatus"></div>
-      <button class="btn btn-secondary" onclick="resetLogo()" style="margin-bottom:22px">🔄 Reset logo</button>
-      <p style="color:#ffd700;margin-bottom:12px;font-weight:700">📱 QR Ngân hàng</p>
-      ${b.qr?`<img src="${b.qr}" style="max-width:100%;max-height:200px;border-radius:10px;margin-bottom:10px;background:#fff;padding:6px">`:'<p style="font-size:12px;color:#6b7280;margin-bottom:10px">Chưa có</p>'}
-      <div class="upload-btn" onclick="document.getElementById('qrFile').click()">📷 Chọn QR</div>
-      <input type="file" id="qrFile" accept="image/*" style="display:none" onchange="uploadQR(this)">
-      <div class="loading" id="qrStatus"></div>
-      ${b.qr?`<button class="btn btn-danger" onclick="removeQR()" style="margin-bottom:22px">🗑 Xóa QR</button>`:''}
-      <p style="color:#ffd700;margin-bottom:12px;font-weight:700">💳 Ngân hàng</p>
-      <input id="setBank" placeholder="Tên NH" value="${b.bank||''}">
-      <input id="setStk" placeholder="Số TK" value="${b.stk||''}">
-      <input id="setOwner" placeholder="Chủ TK" value="${b.owner||''}">
-      <input id="setPrefix" placeholder="Tiền tố CK" value="${b.prefix||''}">
-      <button class="btn" onclick="saveBankInfo()">💾 Lưu</button>`;
-  }
-}
-
-window.filterUsers = () => {
-  const q = document.getElementById('userSearch').value.toLowerCase();
-  document.querySelectorAll('#userList .user-row').forEach(el=>{
-    el.style.display = el.dataset.name.includes(q)?'':'none';
-  });
-};
-
-window.togglePw = (id) => {
-  const el = document.getElementById('pw_'+id);
-  if(el) el.style.display = el.style.display==='none'?'block':'none';
-};
-
-window.changeBalance = async (uid,delta) => {
-  const snap = await get(ref(db,'users/'+uid));
-  const u = snap.val(); if(!u) return;
-  const nb = Math.max(0,(u.balance||0)+delta);
-  await update(ref(db,'users/'+uid),{balance:nb});
-  window.notif(`${delta>0?'+':''}${delta.toLocaleString()}đ`);
-};
-
-window.customChangeBalance = async (uid) => {
-  const amt = parseInt(prompt('Nhập số tiền (âm để trừ):'));
-  if(!amt) return;
-  changeBalance(uid,amt);
-};
-
-window.deleteUser = async (uid,name) => {
-  if(!confirm(`Xóa user "${name}"?`)) return;
-  await remove(ref(db,'users/'+uid));
-  window.notif('Đã xóa user');
-};
-
-window.resetSalesHistory = async () => {
-  if(!confirm('Xóa TẤT CẢ lịch sử bán?')) return;
-  await remove(ref(db,'salesHistory'));
-  window.notif('Đã reset');
-  renderAdminPanel();
-};
-
-window.addManualRank = async () => {
-  const name = document.getElementById('rankManualName').value.trim();
-  const amount = parseInt(document.getElementById('rankManualAmount').value);
-  const type = document.getElementById('rankManualType').value;
-  if(!name||!amount) return window.notif('Nhập đủ',true);
-  const key = normalizeName(name);
-  const snap = await get(ref(db,'users/'+key));
-  let u = snap.val();
-  if(!u) u = {name,pass:'?',balance:0,totalDeposited:0,totalPurchased:0,cart:[],history:[],deposits:[],createdAt:Date.now()};
-  if(type==='deposit') u.totalDeposited = (u.totalDeposited||0)+amount;
-  else u.totalPurchased = (u.totalPurchased||0)+amount;
-  await set(ref(db,'users/'+key),u);
-  window.notif('Đã thêm!');
-  document.getElementById('rankManualName').value='';
-  document.getElementById('rankManualAmount').value='';
-};
-
-window.resetRankAll = async () => {
-  if(!confirm('Reset TẤT CẢ bảng? Số dư user KHÔNG bị ảnh hưởng')) return;
-  const snap = await get(ref(db,'users'));
-  const data = snap.val()||{};
-  for(const k of Object.keys(data)){
-    if(k.startsWith('_admin')) continue;
-    await update(ref(db,'users/'+k),{totalDeposited:0,totalPurchased:0});
-  }
-  window.notif('Đã reset tất cả!');
-};
-
-window.removeFromRank = async (uid) => {
-  if(!confirm('Xóa user khỏi bảng? Số dư KHÔNG bị ảnh hưởng')) return;
-  await update(ref(db,'users/'+uid),{totalDeposited:0,totalPurchased:0});
-  window.notif('Đã xóa khỏi bảng!');
-};
-
-window.adminDepositSelf = async () => {
-  const inp = document.getElementById('adminDepositAmount');
-  const amt = parseInt(inp.value);
-  if(!amt||amt<2000) return window.notif('Tối thiểu 2.000đ',true);
-  const snap = await get(ref(db,'users/_admin_'));
-  const u = snap.val()||{};
-  const newBal = (u.balance||0)+amt;
-  const newDep = (u.totalDeposited||0)+amt;
-  await update(ref(db,'users/_admin_'),{balance:newBal,totalDeposited:newDep});
-  inp.value='';
-  window.notif(`Đã cộng ${amt.toLocaleString()}đ! Số dư: ${newBal.toLocaleString()}đ`);
-};
-
-window.rejectDepositUI = (id) => {
-  const reason = prompt('Lý do hủy:','CK thiếu, liên hệ admin '+ADMIN_PHONE);
-  if(reason===null) return;
-  rejectDeposit(id,reason);
-};
-
-window.rejectDeposit = async (id,reason) => {
-  const snap = await get(ref(db,'deposits/'+id));
-  const d = snap.val(); if(!d) return;
-  await update(ref(db,'deposits/'+id),{status:'rejected',reason,rejectedAt:Date.now()});
-  const uSnap = await get(ref(db,'users/'+d.uid));
-  const u = uSnap.val();
-  if(u&&u.deposits){
-    for(let i=0;i<u.deposits.length;i++){
-      if(u.deposits[i].code===d.code && u.deposits[i].time===d.time){
-        u.deposits[i].status='rejected';
-        u.deposits[i].reason=reason;
-        break;
-      }
-    }
-    await update(ref(db,'users/'+d.uid),{deposits:u.deposits});
-  }
-  window.notif('Đã hủy đơn!');
-};
-
-window.approveDeposit = async (id,uid,amount) => {
-  const snap = await get(ref(db,'deposits/'+id));
-  const d = snap.val(); if(!d) return;
-  const uSnap = await get(ref(db,'users/'+uid));
-  const u = uSnap.val(); if(!u) return window.notif('User không tồn tại',true);
-  await update(ref(db,'users/'+uid),{
-    balance:(u.balance||0)+amount,
-    totalDeposited:(u.totalDeposited||0)+amount
-  });
-  await update(ref(db,'deposits/'+id),{status:'approved',approvedAt:Date.now()});
-  if(u.deposits){
-    for(let i=0;i<u.deposits.length;i++){
-      if(u.deposits[i].code===d.code && u.deposits[i].time===d.time){
-        u.deposits[i].status='approved';
-        break;
-      }
-    }
-    await update(ref(db,'users/'+uid),{deposits:u.deposits});
-  }
-  window.notif('Đã duyệt +'+amount.toLocaleString()+'đ');
-};
-
-window.addSingleAccNew = () => {
-  const v = document.getElementById('singleAccInput').value.trim();
-  if(!v) return window.notif('Nhập acc',true);
-  tempNewProductAccs.push(v);
-  document.getElementById('singleAccInput').value='';
-  renderAccListNew();
-};
-
-function renderAccListNew(){
-  const box = document.getElementById('accListBox');
-  if(!box) return;
-  box.innerHTML = tempNewProductAccs.length===0?'<div class="acc-empty">Chưa có</div>':
-    tempNewProductAccs.map((a,i)=>`<div class="acc-item"><span>${a}</span><button onclick="removeAccNew(${i})">🗑</button></div>`).join('');
-}
-
-window.removeAccNew = (i) => { tempNewProductAccs.splice(i,1); renderAccListNew(); };
-
-window.openAddAcc = async (id,name) => {
-  tempAccProductId = id;
-  const snap = await get(ref(db,'products/'+id));
-  const p = snap.val();
-  tempAccList = [...(p.accounts||[])];
-  document.getElementById('addAccModalContent').innerHTML = `
-    <h2>➕ Thêm acc vào "${name}"</h2>
-    <div id="accListBox2" class="acc-list"></div>
-    <input id="singleAccInput2" placeholder="Nhập acc: user|pass">
-    <button class="btn btn-secondary" onclick="addSingleAccExisting()" style="margin-bottom:12px">➕ Thêm vào danh sách</button>
-    <button class="btn" onclick="saveAccToProduct()">💾 Lưu</button>
-    <button class="btn btn-secondary" onclick="closeModal('addAccModal')">Hủy</button>`;
-  renderAccList2();
-  document.getElementById('addAccModal').classList.add('show');
-};
-
-function renderAccList2(){
-  const box = document.getElementById('accListBox2');
-  if(!box) return;
-  box.innerHTML = tempAccList.length===0?'<div class="acc-empty">Chưa có</div>':
-    tempAccList.map((a,i)=>`<div class="acc-item"><span>${a}</span><button onclick="removeAcc2(${i})">🗑</button></div>`).join('');
-}
-
-window.addSingleAccExisting = () => {
-  const v = document.getElementById('singleAccInput2').value.trim();
-  if(!v) return window.notif('Nhập acc',true);
-  tempAccList.push(v);
-  document.getElementById('singleAccInput2').value='';
-  renderAccList2();
-};
-
-window.removeAcc2 = (i) => { tempAccList.splice(i,1); renderAccList2(); };
-
-window.saveAccToProduct = async () => {
-  await update(ref(db,'products/'+tempAccProductId),{accounts:tempAccList});
-  window.notif('Đã lưu!');
-  closeModal('addAccModal');
-};
-
 window.saveBankInfo = async () => {
   const bank = document.getElementById('setBank').value.trim();
   const stk = document.getElementById('setStk').value.trim();
   const owner = document.getElementById('setOwner').value.trim();
-  const prefix = document.getElementById('setPrefix').value.trim();
-  await update(ref(db,'settings/bank'),{bank,stk,owner,prefix});
-  bankInfo = {...bankInfo,bank,stk,owner,prefix};
+  await update(ref(db,'settings/bank'),{bank,stk,owner});
+  bankInfo = {...bankInfo,bank,stk,owner};
   window.notif('Đã lưu!');
-};
-
-window.addProduct = async () => {
-  const name = document.getElementById('pName').value.trim();
-  const image = document.getElementById('pImage').value.trim();
-  const icon = document.getElementById('pIcon').value.trim();
-  const price = parseInt(document.getElementById('pPrice').value);
-  const description = document.getElementById('pDesc').value.trim();
-  if(!name||!price) return window.notif('Nhập tên và giá',true);
-  await push(ref(db,'products'),{name,image,icon,price,description,accounts:[...tempNewProductAccs],createdAt:Date.now()});
-  window.notif('Đã tạo SP!');
-  tempNewProductAccs = [];
-  showAdminTab('add');
-};
-
-window.deleteProduct = async (id) => {
-  if(!confirm('Xóa SP?')) return;
-  await remove(ref(db,'products/'+id));
-  window.notif('Đã xóa');
 };
 
 loadCurrentUser();
 updateAuthUI();
+window.addEventListener('resize', ()=>renderWheel());
+setTimeout(renderWheel, 100);
 </script>
 </body>
 </html>
