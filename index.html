@@ -261,7 +261,7 @@ onValue(ref(db,'users'), s => {
     if (fresh) { 
       userDataCache = fresh; 
       currentUser = { key: currentUser.key, ...fresh }; 
-      renderPanel(); // Tự động load lại bảng của User khi có thay đổi
+      renderPanel(); 
     }
   }
   if (currentAdminTab === 'users' && document.getElementById('adminModal').classList.contains('show')) renderAdminPanel();
@@ -1059,11 +1059,8 @@ window.rejectDeposit = async (id,reason) => {
 window.approveWithdraw = async (id) => {
   const snap = await get(ref(db,'withdrawals/'+id));
   const d = snap.val(); if(!d) return;
-  
-  // 1. Đánh dấu ở bảng tổng
   await update(ref(db,'withdrawals/'+id),{status:'approved',approvedAt:Date.now()});
   
-  // 2. Đánh dấu trong lịch sử của User (Duyệt 100%)
   if(d.uid){
     const uSnap = await get(ref(db,'users/'+d.uid));
     const u = uSnap.val();
@@ -1077,7 +1074,6 @@ window.approveWithdraw = async (id) => {
       await update(ref(db,'users/'+d.uid),{withdrawals:u.withdrawals});
     }
   }
-  
   window.notif('✅ Đã duyệt lệnh rút!');
   renderAdminPanel();
 };
@@ -1091,11 +1087,8 @@ window.rejectWithdrawUI = (id) => {
 window.rejectWithdraw = async (id,reason) => {
   const snap = await get(ref(db,'withdrawals/'+id));
   const d = snap.val(); if(!d) return;
-  
-  // 1. Đánh dấu ở bảng tổng
   await update(ref(db,'withdrawals/'+id),{status:'rejected',reason,rejectedAt:Date.now()});
   
-  // 2. Đánh dấu trong lịch sử của User + Hoàn tiền
   if(d.uid){
     const uSnap = await get(ref(db,'users/'+d.uid));
     const u = uSnap.val();
@@ -1113,7 +1106,6 @@ window.rejectWithdraw = async (id,reason) => {
       }
     }
   }
-  
   window.notif('Đã từ chối + hoàn tiền!');
   renderAdminPanel();
 };
