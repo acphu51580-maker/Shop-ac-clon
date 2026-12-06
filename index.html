@@ -19,9 +19,9 @@ main{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 .balance-big .label{font-size:14px;color:rgba(255,255,255,.85)}
 .balance-big .num{font-size:42px;font-weight:800;color:#ffd700;margin-top:6px}
 .wheel-wrap{position:relative;width:100%;max-width:380px;margin:0 auto 20px;aspect-ratio:1/1}
-.wheel{width:100%;height:100%;border-radius:50%;position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,1);border:8px solid #ffd700;box-shadow:0 0 40px rgba(255,215,0,.4)}
+.wheel{width:100%;height:100%;border-radius:50%;position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,1);border:8px solid #ffd700;box-shadow:0 0 40px rgba(255,215,0,.4);overflow:hidden}
 .wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;background:linear-gradient(135deg,#ffd700,#ffb700);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:10;border:4px solid #fff;box-shadow:0 0 20px rgba(0,0,0,.5)}
-.wheel-pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:30px solid #ef4444;z-index:11;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.wheel-pointer{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:35px solid #ef4444;z-index:11;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .spin-btn{width:100%;padding:18px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:14px;font-weight:800;font-size:18px;cursor:pointer;margin-top:10px;box-shadow:0 6px 20px rgba(239,68,68,.5);text-transform:uppercase;letter-spacing:1px}
 .spin-btn:disabled{opacity:.5;cursor:not-allowed;background:linear-gradient(135deg,#4b5563,#374151)}
 .spin-btn:not(:disabled):hover{transform:translateY(-2px)}
@@ -233,16 +233,20 @@ onValue(ref(db,'settings/checkin'), s => {
 });
 onValue(ref(db,'settings/wheel'), s => {
   const val = s.val();
-  // KHÓA CỨNG 7 Ô TRÊN VÒNG QUAY THEO YÊU CẦU (THÊM 0Đ)
-  wheelPrizes = [
-    {label:'0đ', value:0},
-    {label:'1.000đ', value:1000}, 
-    {label:'2.000đ', value:2000},
-    {label:'5.000đ', value:5000}, 
-    {label:'10.000đ', value:10000},
-    {label:'20.000đ', value:20000}, 
-    {label:'50.000đ', value:50000}
-  ];
+  // Mặc định nếu chưa có cấu hình thì tạo 7 ô
+  if(val && Array.isArray(val.prizes) && val.prizes.length > 0) {
+    wheelPrizes = val.prizes;
+  } else {
+    wheelPrizes = [
+      {label:'0đ', value:0},
+      {label:'1.000đ', value:1000}, 
+      {label:'2.000đ', value:2000},
+      {label:'5.000đ', value:5000}, 
+      {label:'10.000đ', value:10000},
+      {label:'20.000đ', value:20000}, 
+      {label:'50.000đ', value:50000}
+    ];
+  }
   
   wheelSequence = (val && Array.isArray(val.sequence)) ? val.sequence : [];
   wheelMode = (val && val.mode) ? val.mode : 'random';
@@ -435,9 +439,9 @@ function renderWheel(){
   if(!wheel) return;
   const n = wheelPrizes.length;
   const anglePer = 360 / n;
-  const colors = ['#4b5563','#00c853','#ffd700','#ef4444','#3b82f6','#a855f7','#f97316'];
+  const colors = ['#ef4444','#00c853','#ffd700','#3b82f6','#a855f7','#f97316','#06b6d4','#ec4899','#8b5cf6','#10b981'];
   
-  // Bắt đầu vẽ từ 12h (trừ đi 90 độ để chuẩn với kim)
+  // Góc bắt đầu từ -90deg (12h)
   let bg = 'conic-gradient(from -90deg, ';
   wheelPrizes.forEach((p,i)=>{
     const start = i*anglePer, end = (i+1)*anglePer;
@@ -487,9 +491,11 @@ window.spinWheel = async () => {
   if(idx === -1) idx = 0;
   const anglePer = 360 / n;
   
-  // Công thức chuẩn 100% cho vòng quay bắt đầu từ -90 độ
-  // Góc đích = 360*5 (quay 5 vòng) + (360 - idx*anglePer - anglePer/2)
-  const targetAngle = 360 * 5 + (360 - (idx * anglePer) - (anglePer / 2));
+  // Công thức chuẩn: 
+  // Tâm ô thứ i nằm ở góc: i * anglePer + anglePer/2
+  // Để đưa tâm đó về đỉnh (0 độ / 12h), ta xoay một góc: 360 - (i * anglePer + anglePer/2)
+  // Cộng thêm 360*5 vòng để quay cho đẹp
+  const targetAngle = 360 * 5 + (360 - (idx * anglePer + anglePer / 2));
   
   const wheel = document.getElementById('wheel');
   wheel.style.transform = `rotate(${targetAngle}deg)`;
@@ -712,6 +718,24 @@ async function renderAdminPanel(){
         </p>
       </div>
       
+      <p style="color:#ffd700;font-weight:700;margin-bottom:8px">🎯 Các giải trên vòng (Có thể Sửa/Xóa)</p>
+      <div id="prizeList">
+        ${wheelPrizes.map((p,i)=>`
+          <div class="prize-item">
+            <span style="flex:1">${i+1}. ${p.label}</span>
+            <div style="display:flex;gap:4px">
+              <button onclick="removePrize(${i})">🗑</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="deposit-box" style="margin-top:10px">
+        <p style="font-size:13px;color:#9ca3af;margin-bottom:8px">➕ Thêm giải vào vòng</p>
+        <input id="prizeLabel" placeholder="Tên hiển thị (VD: 10.000đ)">
+        <input id="prizeValue" type="number" placeholder="Giá trị tiền (VD: 10000)" step="1000">
+        <button class="btn" onclick="addPrize()">➕ Thêm</button>
+      </div>
+      
       ${wheelMode==='sequence' ? `
       <div class="deposit-box" style="margin-top:14px;border-color:#ffd700">
         <p style="color:#ffd700;font-weight:700;margin-bottom:8px">📋 Kịch bản quay (thứ tự cố định)</p>
@@ -868,6 +892,24 @@ window.saveSpinCost = async () => {
 
 window.setWheelMode = (m) => { wheelMode = m; renderAdminPanel(); };
 
+window.addPrize = () => {
+  const label = document.getElementById('prizeLabel').value.trim();
+  const value = parseInt(document.getElementById('prizeValue').value);
+  if(!label || isNaN(value) || value < 0) return window.notif('Nhập đủ thông tin',true);
+  wheelPrizes.push({label, value});
+  document.getElementById('prizeLabel').value='';
+  document.getElementById('prizeValue').value='';
+  renderAdminPanel();
+  renderWheel();
+};
+
+window.removePrize = (i) => {
+  if(wheelPrizes.length <= 2) return window.notif('Cần ít nhất 2 giải',true);
+  wheelPrizes.splice(i,1);
+  renderAdminPanel();
+  renderWheel();
+};
+
 window.moveSeqUp = (i) => {
   if(i <= 0) return;
   [wheelSequence[i-1], wheelSequence[i]] = [wheelSequence[i], wheelSequence[i-1]];
@@ -906,7 +948,6 @@ window.removeSeq = (i) => {
   renderAdminPanel();
 };
 
-// HÀM PARSE DÁN NHANH
 window.parseBulkSequence = () => {
   const raw = document.getElementById('bulkSeqInput').value.trim();
   if(!raw) return window.notif('Dán dãy số vào ô trước!', true);
@@ -917,11 +958,8 @@ window.parseBulkSequence = () => {
   for(const part of parts){
     let num = parseInt(part);
     if(isNaN(num) || num < 0) continue;
-    
-    // Nếu số nhập < 1000, tự động nhân với 1000 (VD gõ 1 = 1000đ)
     if(num > 0 && num < 1000) num = num * 1000;
     
-    // Tìm giải phù hợp trong danh sách
     const matchedPrize = wheelPrizes.find(p => p.value === num);
     
     if(matchedPrize){
